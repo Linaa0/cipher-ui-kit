@@ -1,0 +1,1773 @@
+{
+  "color.primitive.neutral.0": {
+    "value": "#F9F5F0",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.25": {
+    "value": "#F4EFEA",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.50": {
+    "value": "#EDE9E3",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.100": {
+    "value": "#E4DFD8",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.150": {
+    "value": "#D9D4CD",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.200": {
+    "value": "#CEC9C2",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.300": {
+    "value": "#B2ADA7",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.400": {
+    "value": "#95908A",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.500": {
+    "value": "#7A756F",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.600": {
+    "value": "#625D57",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.700": {
+    "value": "#4A4540",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.800": {
+    "value": "#342F2A",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.850": {
+    "value": "#29241F",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.900": {
+    "value": "#201C17",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.950": {
+    "value": "#181511",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.975": {
+    "value": "#13100D",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.neutral.1000": {
+    "value": "#0F0C09",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.50": {
+    "value": "#E1F6ED",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.100": {
+    "value": "#CAECDE",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.200": {
+    "value": "#92DDC0",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.300": {
+    "value": "#4FBB97",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.400": {
+    "value": "#2FA984",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.500": {
+    "value": "#00906C",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.600": {
+    "value": "#007E5B",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.700": {
+    "value": "#00684C",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.800": {
+    "value": "#005536",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.900": {
+    "value": "#003F22",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.malachite.950": {
+    "value": "#03261B",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.50": {
+    "value": "#E9F4E4",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.100": {
+    "value": "#C3F2AB",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.200": {
+    "value": "#ADDA95",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.300": {
+    "value": "#93C179",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.400": {
+    "value": "#76A15E",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.500": {
+    "value": "#5E8846",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.600": {
+    "value": "#4D7635",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.700": {
+    "value": "#416729",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.800": {
+    "value": "#274E07",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.900": {
+    "value": "#123800",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.leaf.950": {
+    "value": "#182511",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.50": {
+    "value": "#FFEBE7",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.100": {
+    "value": "#FFC0AE",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.200": {
+    "value": "#FFA998",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.300": {
+    "value": "#EB8373",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.400": {
+    "value": "#D67161",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.500": {
+    "value": "#BB584A",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.600": {
+    "value": "#A74639",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.700": {
+    "value": "#A8372A",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.800": {
+    "value": "#791B11",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.900": {
+    "value": "#5F0000",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.clay.950": {
+    "value": "#361713",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.50": {
+    "value": "#FDF0DC",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.100": {
+    "value": "#FFD782",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.200": {
+    "value": "#F6C16B",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.300": {
+    "value": "#E8B45E",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.400": {
+    "value": "#BA882E",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.500": {
+    "value": "#A17003",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.600": {
+    "value": "#8E5E00",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.700": {
+    "value": "#825B0C",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.800": {
+    "value": "#643600",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.900": {
+    "value": "#4D2000",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.amber.950": {
+    "value": "#2C1F09",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.50": {
+    "value": "#E8F2F9",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.100": {
+    "value": "#B8E8FF",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.200": {
+    "value": "#A1D1F4",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.300": {
+    "value": "#85B4D6",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.400": {
+    "value": "#6A98B9",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.500": {
+    "value": "#5380A0",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.600": {
+    "value": "#416E8D",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.700": {
+    "value": "#296389",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.800": {
+    "value": "#194764",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.900": {
+    "value": "#00314D",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.primitive.lake.950": {
+    "value": "#0E212E",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.dark.bg.base": {
+    "value": "#0F0C09",
+    "type": null,
+    "description": "Elevation 0. Page background.",
+    "ref": "{color.primitive.neutral.1000}"
+  },
+  "color.dark.bg.raised": {
+    "value": "#13100D",
+    "type": null,
+    "description": "Elevation 1. Cards, panels, sidebar.",
+    "ref": "{color.primitive.neutral.975}"
+  },
+  "color.dark.bg.overlay": {
+    "value": "#181511",
+    "type": null,
+    "description": "Elevation 2. Menus, popovers, sticky bars.",
+    "ref": "{color.primitive.neutral.950}"
+  },
+  "color.dark.bg.modal": {
+    "value": "#201C17",
+    "type": null,
+    "description": "Elevation 3. Dialogs and sheets.",
+    "ref": "{color.primitive.neutral.900}"
+  },
+  "color.dark.bg.inset": {
+    "value": "#181511",
+    "type": null,
+    "description": "Inputs and wells, one step off the surface.",
+    "ref": "{color.primitive.neutral.950}"
+  },
+  "color.dark.bg.hover": {
+    "value": "#201C17",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.900}"
+  },
+  "color.dark.bg.active": {
+    "value": "#29241F",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.850}"
+  },
+  "color.dark.text.primary": {
+    "value": "#F4EFEA",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.25}"
+  },
+  "color.dark.text.secondary": {
+    "value": "#B2ADA7",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.300}"
+  },
+  "color.dark.text.tertiary": {
+    "value": "#95908A",
+    "type": null,
+    "description": "Large text, icons and placeholders only.",
+    "ref": "{color.primitive.neutral.400}"
+  },
+  "color.dark.text.disabled": {
+    "value": "#625D57",
+    "type": null,
+    "description": "Disabled labels. Exempt from contrast rules.",
+    "ref": "{color.primitive.neutral.600}"
+  },
+  "color.dark.text.inverse": {
+    "value": "#0F0C09",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.1000}"
+  },
+  "color.dark.border.subtle": {
+    "value": "#201C17",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.900}"
+  },
+  "color.dark.border.default": {
+    "value": "#29241F",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.850}"
+  },
+  "color.dark.border.strong": {
+    "value": "#4A4540",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.700}"
+  },
+  "color.dark.border.grid": {
+    "value": "#201C17",
+    "type": null,
+    "description": "Visible grid lines in app and data views.",
+    "ref": "{color.primitive.neutral.900}"
+  },
+  "color.dark.accent.fill": {
+    "value": "#2FA984",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.400}"
+  },
+  "color.dark.accent.fill-hover": {
+    "value": "#4FBB97",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.300}"
+  },
+  "color.dark.accent.fill-active": {
+    "value": "#00906C",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.500}"
+  },
+  "color.dark.accent.text": {
+    "value": "#4FBB97",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.300}"
+  },
+  "color.dark.accent.on": {
+    "value": "#0F0C09",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.1000}"
+  },
+  "color.dark.accent.subtle": {
+    "value": "#03261B",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.950}"
+  },
+  "color.dark.accent.border": {
+    "value": "#007E5B",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.600}"
+  },
+  "color.dark.success.text": {
+    "value": "#93C179",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.leaf.300}"
+  },
+  "color.dark.success.subtle": {
+    "value": "#182511",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.leaf.950}"
+  },
+  "color.dark.success.border": {
+    "value": "#4D7635",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.leaf.600}"
+  },
+  "color.dark.warning.text": {
+    "value": "#E8B45E",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.amber.300}"
+  },
+  "color.dark.warning.subtle": {
+    "value": "#2C1F09",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.amber.950}"
+  },
+  "color.dark.warning.border": {
+    "value": "#8E5E00",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.amber.600}"
+  },
+  "color.dark.danger.text": {
+    "value": "#EB8373",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.clay.300}"
+  },
+  "color.dark.danger.fill": {
+    "value": "#EB8373",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.clay.300}"
+  },
+  "color.dark.danger.on": {
+    "value": "#0F0C09",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.1000}"
+  },
+  "color.dark.danger.subtle": {
+    "value": "#361713",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.clay.950}"
+  },
+  "color.dark.danger.border": {
+    "value": "#A74639",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.clay.600}"
+  },
+  "color.dark.info.text": {
+    "value": "#85B4D6",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.lake.300}"
+  },
+  "color.dark.info.subtle": {
+    "value": "#0E212E",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.lake.950}"
+  },
+  "color.dark.info.border": {
+    "value": "#416E8D",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.lake.600}"
+  },
+  "color.dark.focus.ring": {
+    "value": "#F4EFEA",
+    "type": null,
+    "description": "Focus ring. Always the primary text color, never the accent.",
+    "ref": "{color.primitive.neutral.25}"
+  },
+  "color.light.bg.base": {
+    "value": "#F4EFEA",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.25}"
+  },
+  "color.light.bg.raised": {
+    "value": "#F9F5F0",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.0}"
+  },
+  "color.light.bg.overlay": {
+    "value": "#F9F5F0",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.0}"
+  },
+  "color.light.bg.modal": {
+    "value": "#F9F5F0",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.0}"
+  },
+  "color.light.bg.inset": {
+    "value": "#EDE9E3",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.50}"
+  },
+  "color.light.bg.hover": {
+    "value": "#EDE9E3",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.50}"
+  },
+  "color.light.bg.active": {
+    "value": "#E4DFD8",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.100}"
+  },
+  "color.light.text.primary": {
+    "value": "#13100D",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.975}"
+  },
+  "color.light.text.secondary": {
+    "value": "#4A4540",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.700}"
+  },
+  "color.light.text.tertiary": {
+    "value": "#625D57",
+    "type": null,
+    "description": "Large text, icons and placeholders only.",
+    "ref": "{color.primitive.neutral.600}"
+  },
+  "color.light.text.disabled": {
+    "value": "#B2ADA7",
+    "type": null,
+    "description": "Disabled labels. Exempt from contrast rules.",
+    "ref": "{color.primitive.neutral.300}"
+  },
+  "color.light.text.inverse": {
+    "value": "#F4EFEA",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.25}"
+  },
+  "color.light.border.subtle": {
+    "value": "#E4DFD8",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.100}"
+  },
+  "color.light.border.default": {
+    "value": "#D9D4CD",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.150}"
+  },
+  "color.light.border.strong": {
+    "value": "#B2ADA7",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.300}"
+  },
+  "color.light.border.grid": {
+    "value": "#E4DFD8",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.100}"
+  },
+  "color.light.accent.fill": {
+    "value": "#00684C",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.700}"
+  },
+  "color.light.accent.fill-hover": {
+    "value": "#005536",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.800}"
+  },
+  "color.light.accent.fill-active": {
+    "value": "#003F22",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.900}"
+  },
+  "color.light.accent.text": {
+    "value": "#00684C",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.700}"
+  },
+  "color.light.accent.on": {
+    "value": "#F9F5F0",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.0}"
+  },
+  "color.light.accent.subtle": {
+    "value": "#E1F6ED",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.50}"
+  },
+  "color.light.accent.border": {
+    "value": "#007E5B",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.malachite.600}"
+  },
+  "color.light.success.text": {
+    "value": "#416729",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.leaf.700}"
+  },
+  "color.light.success.subtle": {
+    "value": "#E9F4E4",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.leaf.50}"
+  },
+  "color.light.success.border": {
+    "value": "#5E8846",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.leaf.500}"
+  },
+  "color.light.warning.text": {
+    "value": "#825B0C",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.amber.700}"
+  },
+  "color.light.warning.subtle": {
+    "value": "#FDF0DC",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.amber.50}"
+  },
+  "color.light.warning.border": {
+    "value": "#A17003",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.amber.500}"
+  },
+  "color.light.danger.text": {
+    "value": "#A8372A",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.clay.700}"
+  },
+  "color.light.danger.fill": {
+    "value": "#A8372A",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.clay.700}"
+  },
+  "color.light.danger.on": {
+    "value": "#F9F5F0",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.0}"
+  },
+  "color.light.danger.subtle": {
+    "value": "#FFEBE7",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.clay.50}"
+  },
+  "color.light.danger.border": {
+    "value": "#BB584A",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.clay.500}"
+  },
+  "color.light.info.text": {
+    "value": "#296389",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.lake.700}"
+  },
+  "color.light.info.subtle": {
+    "value": "#E8F2F9",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.lake.50}"
+  },
+  "color.light.info.border": {
+    "value": "#5380A0",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.lake.500}"
+  },
+  "color.light.focus.ring": {
+    "value": "#13100D",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.975}"
+  },
+  "font.family.sans": {
+    "value": [
+      "Geist",
+      "system-ui",
+      "sans-serif"
+    ],
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "font.family.mono": {
+    "value": [
+      "Geist Mono",
+      "ui-monospace",
+      "monospace"
+    ],
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "font.feature.tabular": {
+    "value": "tnum",
+    "type": "string",
+    "description": "Tabular numbers. Required on money, IDs and data.",
+    "ref": null
+  },
+  "type.display-xl": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 72,
+        "unit": "px"
+      },
+      "lineHeight": 1.0556,
+      "fontWeight": 600,
+      "letterSpacing": {
+        "value": -0.045,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.display": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 56,
+        "unit": "px"
+      },
+      "lineHeight": 1.0714,
+      "fontWeight": 600,
+      "letterSpacing": {
+        "value": -0.04,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.h1": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 40,
+        "unit": "px"
+      },
+      "lineHeight": 1.15,
+      "fontWeight": 600,
+      "letterSpacing": {
+        "value": -0.03,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.h2": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 32,
+        "unit": "px"
+      },
+      "lineHeight": 1.1875,
+      "fontWeight": 600,
+      "letterSpacing": {
+        "value": -0.025,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.h3": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 24,
+        "unit": "px"
+      },
+      "lineHeight": 1.25,
+      "fontWeight": 600,
+      "letterSpacing": {
+        "value": -0.015,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.h4": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 20,
+        "unit": "px"
+      },
+      "lineHeight": 1.3,
+      "fontWeight": 600,
+      "letterSpacing": {
+        "value": -0.01,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.body-l": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 18,
+        "unit": "px"
+      },
+      "lineHeight": 1.5556,
+      "fontWeight": 400,
+      "letterSpacing": {
+        "value": -0.005,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.body-m": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 16,
+        "unit": "px"
+      },
+      "lineHeight": 1.5,
+      "fontWeight": 400,
+      "letterSpacing": {
+        "value": 0,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.body-s": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 14,
+        "unit": "px"
+      },
+      "lineHeight": 1.4286,
+      "fontWeight": 400,
+      "letterSpacing": {
+        "value": 0,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.label": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 14,
+        "unit": "px"
+      },
+      "lineHeight": 1.4286,
+      "fontWeight": 500,
+      "letterSpacing": {
+        "value": 0,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.caption": {
+    "value": {
+      "fontFamily": "{font.family.sans}",
+      "fontSize": {
+        "value": 12,
+        "unit": "px"
+      },
+      "lineHeight": 1.3333,
+      "fontWeight": 400,
+      "letterSpacing": {
+        "value": 0.005,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.overline": {
+    "value": {
+      "fontFamily": "{font.family.mono}",
+      "fontSize": {
+        "value": 11,
+        "unit": "px"
+      },
+      "lineHeight": 1.4545,
+      "fontWeight": 500,
+      "letterSpacing": {
+        "value": 0.08,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.mono-m": {
+    "value": {
+      "fontFamily": "{font.family.mono}",
+      "fontSize": {
+        "value": 14,
+        "unit": "px"
+      },
+      "lineHeight": 1.4286,
+      "fontWeight": 400,
+      "letterSpacing": {
+        "value": 0,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "type.mono-s": {
+    "value": {
+      "fontFamily": "{font.family.mono}",
+      "fontSize": {
+        "value": 12,
+        "unit": "px"
+      },
+      "lineHeight": 1.3333,
+      "fontWeight": 400,
+      "letterSpacing": {
+        "value": 0,
+        "unit": "em"
+      }
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.0": {
+    "value": {
+      "value": 0,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.1": {
+    "value": {
+      "value": 4,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.2": {
+    "value": {
+      "value": 8,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.3": {
+    "value": {
+      "value": 12,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.4": {
+    "value": {
+      "value": 16,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.5": {
+    "value": {
+      "value": 20,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.6": {
+    "value": {
+      "value": 24,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.8": {
+    "value": {
+      "value": 32,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.10": {
+    "value": {
+      "value": 40,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.12": {
+    "value": {
+      "value": 48,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.16": {
+    "value": {
+      "value": 64,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.20": {
+    "value": {
+      "value": 80,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.24": {
+    "value": {
+      "value": 96,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.32": {
+    "value": {
+      "value": 128,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.0_5": {
+    "value": {
+      "value": 2,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "space.1_5": {
+    "value": {
+      "value": 6,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "radius.none": {
+    "value": {
+      "value": 0,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "radius.sm": {
+    "value": {
+      "value": 4,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "radius.md": {
+    "value": {
+      "value": 8,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "radius.lg": {
+    "value": {
+      "value": 12,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "radius.xl": {
+    "value": {
+      "value": 20,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "radius.full": {
+    "value": {
+      "value": 9999,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "border.width.hairline": {
+    "value": {
+      "value": 1,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "border.width.strong": {
+    "value": {
+      "value": 2,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "elevation.0": {
+    "value": [],
+    "type": null,
+    "description": "Base. No shadow.",
+    "ref": null
+  },
+  "elevation.1": {
+    "value": [],
+    "type": null,
+    "description": "Raised. Surface step and border only.",
+    "ref": null
+  },
+  "elevation.2": {
+    "value": [
+      {
+        "color": "#0000001F",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 4,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 12,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -2,
+          "unit": "px"
+        }
+      }
+    ],
+    "type": null,
+    "description": "Overlay. Menus and popovers.",
+    "ref": null
+  },
+  "elevation.3": {
+    "value": [
+      {
+        "color": "#00000033",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 16,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 40,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -8,
+          "unit": "px"
+        }
+      }
+    ],
+    "type": null,
+    "description": "Modal. Dialogs and sheets.",
+    "ref": null
+  },
+  "motion.duration.instant": {
+    "value": {
+      "value": 80,
+      "unit": "ms"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "motion.duration.fast": {
+    "value": {
+      "value": 140,
+      "unit": "ms"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "motion.duration.base": {
+    "value": {
+      "value": 220,
+      "unit": "ms"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "motion.duration.slow": {
+    "value": {
+      "value": 360,
+      "unit": "ms"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "motion.easing.standard": {
+    "value": [
+      0.2,
+      0,
+      0,
+      1
+    ],
+    "type": null,
+    "description": "Everything that moves or fades.",
+    "ref": null
+  },
+  "motion.easing.lock": {
+    "value": [
+      0.3,
+      0,
+      0,
+      1.35
+    ],
+    "type": null,
+    "description": "The seal locking into Verified. Slight overshoot. Nowhere else.",
+    "ref": null
+  },
+  "size.icon-sm": {
+    "value": {
+      "value": 16,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "size.icon-md": {
+    "value": {
+      "value": 20,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "size.icon-lg": {
+    "value": {
+      "value": 24,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "size.tap-min": {
+    "value": {
+      "value": 44,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "size.control-sm": {
+    "value": {
+      "value": 32,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "size.control-md": {
+    "value": {
+      "value": 40,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "size.control-lg": {
+    "value": {
+      "value": 48,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "density.comfortable.control": {
+    "value": {
+      "value": 44,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "density.comfortable.row": {
+    "value": {
+      "value": 52,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "density.comfortable.gap": {
+    "value": {
+      "value": 16,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "density.comfortable.pad": {
+    "value": {
+      "value": 16,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "density.compact.control": {
+    "value": {
+      "value": 36,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "density.compact.row": {
+    "value": {
+      "value": 36,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "density.compact.gap": {
+    "value": {
+      "value": 8,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "density.compact.pad": {
+    "value": {
+      "value": 12,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "breakpoint.sm": {
+    "value": {
+      "value": 360,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "breakpoint.md": {
+    "value": {
+      "value": 768,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "breakpoint.lg": {
+    "value": {
+      "value": 1024,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "breakpoint.xl": {
+    "value": {
+      "value": 1440,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "breakpoint.2xl": {
+    "value": {
+      "value": 1920,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "grid.columns": {
+    "value": 12,
+    "type": "number",
+    "description": null,
+    "ref": null
+  },
+  "grid.gutter-sm": {
+    "value": {
+      "value": 16,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "grid.gutter-md": {
+    "value": {
+      "value": 24,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "grid.gutter-lg": {
+    "value": {
+      "value": 24,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "grid.gutter-xl": {
+    "value": {
+      "value": 32,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "grid.margin-sm": {
+    "value": {
+      "value": 16,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "grid.margin-md": {
+    "value": {
+      "value": 32,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "grid.margin-lg": {
+    "value": {
+      "value": 48,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "grid.margin-xl": {
+    "value": {
+      "value": 64,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "grid.max-width": {
+    "value": {
+      "value": 1440,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": null
+  }
+}

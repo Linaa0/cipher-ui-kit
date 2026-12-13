@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cipher direction C: Signal</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ease-out:cubic-bezier(.2,.8,.2,1);--ease-lock:cubic-bezier(.5,0,.1,1.4);
+  --t-fast:140ms;--t-base:220ms;--t-slow:360ms;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:#0A0A0A;color:#EDEBE5;font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased}
+.num,dd.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+button{font:inherit}
+/* ---------- page chrome (dark) ---------- */
+.chrome{--bg:#0B0C0D;--s1:#121415;--s2:#191C1E;--s3:#212427;--border:#2A2E31;--text:#EEF0EC;--muted:#9CA2A2;--accent:#D2EF4B;--on-accent:#0B0C0D;--accent-text:#D2EF4B;--accent-edge:#D2EF4B;--danger:#F07D6E;--warning:#EDB24E;--info:#80B4D8;--r-sm:2px;--r-md:3px;--r-lg:4px;background:var(--bg);color:var(--text);}
+.topnav{display:flex;align-items:center;gap:32px;padding:20px 48px;border-bottom:1px solid var(--border)}
+.topnav .crumb{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.topnav nav{display:flex;gap:4px;margin-left:auto}
+.topnav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:var(--r-md);min-height:36px;display:inline-flex;align-items:center;gap:8px}
+.topnav a:hover{color:var(--text);background:var(--s2)}
+.topnav a[aria-current]{color:var(--text);background:var(--s2);box-shadow:inset 0 0 0 1px var(--border)}
+.topnav a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.intro{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:72px 48px 56px;border-bottom:1px solid var(--border)}
+.intro .tag{grid-column:1/4;font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:12px}
+.intro .tag b{display:block;font-size:64px;line-height:1;color:var(--text);font-family:var(--sans);font-weight:500;letter-spacing:-.04em;margin-top:12px}
+.intro h1{grid-column:4/10;font-size:56px;line-height:1.02;letter-spacing:-0.03em;font-weight:600}
+.intro p.why{grid-column:4/10;font-size:18px;line-height:1.55;color:var(--muted);margin-top:20px;max-width:62ch}
+.spec{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:48px;border-bottom:1px solid var(--border)}
+.spec h2{grid-column:1/4;font-size:13px;font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.spec .body{grid-column:4/13}
+.sw-row{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-bottom:16px}
+.sw{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.sw span{height:56px;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px rgba(128,128,128,.25)}
+.sw b{font-weight:500} .sw code{font-family:var(--mono);color:var(--muted);font-size:11px}
+.ctables{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+.ctables h3{font-size:13px;font-weight:500;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:7px 0;border-bottom:1px solid var(--border)}
+td.num{text-align:right;font-family:var(--mono);width:84px}
+td.grade{text-align:right;font-family:var(--mono);font-size:11px;width:48px;color:var(--muted)}
+td.grade-aaa,td.grade-aa{color:var(--text)}
+.pair{display:inline-grid;place-items:center;width:28px;height:20px;border-radius:var(--r-sm);font-size:11px;font-weight:600;margin-right:10px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.3)}
+.typepair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.typepair .spec-name{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:12px}
+.typepair .big{font-size:48px;line-height:1.05;letter-spacing:-0.03em;font-weight:600}
+.typepair .mid{font-size:16px;line-height:1.55;color:var(--muted);margin-top:12px;max-width:46ch}
+.typepair .monobig{font-family:var(--mono);font-size:22px;line-height:1.4}
+.typepair .monosm{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7}
+/* ---------- themed panels ---------- */
+.panel{background:var(--bg);color:var(--text);border-bottom:1px solid var(--border)}
+.panel-inner{padding:40px 48px 56px}
+.panel-label{margin-bottom:24px}
+.overline{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:56px 48px;background:var(--s1);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:24px}
+.hero-texture{position:absolute;inset:0 0 0 58%;background-image:url("data:image/svg+xml,%3Csvg%20%20width%3D%2264%22%20height%3D%2264%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2242%22%20height%3D%2242%22%20fill%3D%22none%22%20stroke%3D%22%23888%22%20stroke-width%3D%223%22/%3E%3Cpolygon%20points%3D%2224%2C9%2039%2C24%2024%2C39%209%2C24%22%20fill%3D%22none%22%20stroke%3D%22%23888%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22miter%22/%3E%3C/svg%3E");background-size:64px 64px;opacity:.07;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.hero-copy{grid-column:1/8;position:relative}
+.hero-copy .overline{color:var(--accent-text)}
+.display{font-size:52px;line-height:1.04;letter-spacing:-0.03em;font-weight:600;max-width:16ch}
+.lead{font-size:17px;line-height:1.55;color:var(--muted);margin:20px 0 32px;max-width:54ch}
+.hero-side{grid-column:9/13;position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.hero-seal{padding:8px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;border-top:1px solid var(--border);padding-top:16px}
+.hero-stats dt{font-size:12px;color:var(--muted)} .hero-stats dd{font-size:24px;font-weight:500;margin-top:4px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.cell{background:var(--s1);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px}
+.span-5{grid-column:span 5} .span-6{grid-column:span 6} .span-7{grid-column:span 7}
+.wordmark{display:inline-flex;align-items:baseline;font-weight:700;letter-spacing:0.14em;line-height:1;color:var(--text)}
+.wm-glyph{height:0.72em;margin:0 0.02em;overflow:visible}
+.logo-lockups{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.mono-tile{width:72px;height:72px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--border);border-radius:var(--r-lg)}
+.lockup-sm{display:flex;align-items:center;gap:8px}
+.states{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 4px;background:var(--s2);border-radius:var(--r-md);font-size:12px;color:var(--muted)}
+.sizes{display:flex;align-items:flex-end;gap:32px}
+.size{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+/* buttons */
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;border-radius:var(--r-md);border:1px solid transparent;cursor:pointer;
+  transition:background var(--t-fast) var(--ease-out),border-color var(--t-fast) var(--ease-out),transform 80ms var(--ease-out)}
+.btn.lg{min-height:52px;padding:0 24px;font-size:16px}
+.btn.sm{min-height:32px;padding:0 4px;font-size:13px}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent-edge)}
+.btn.primary:hover,.btn.primary.is-hover{filter:brightness(1.08)}
+.theme-light .btn.primary:hover,.theme-light .btn.primary.is-hover{filter:brightness(.92)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.btn.is-focus{outline:2px solid var(--text);outline-offset:3px}
+.btn[disabled]{background:var(--s3);color:var(--muted);border-color:var(--border);cursor:not-allowed;filter:none}
+.btn[aria-busy]{cursor:progress}
+.btn.secondary{background:var(--s2);color:var(--text);border-color:var(--border)}
+.btn.secondary:hover{background:var(--s3)}
+.btn.ghost{background:transparent;color:var(--text)}
+.btn.ghost:hover{background:var(--s2)}
+.btn.destructive{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.destructive:hover{background:var(--s2)}
+.btn.link{background:none;color:var(--accent-text);padding:0 2px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* record card */
+.card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px}
+.record-head{display:flex;gap:16px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.record-head .overline{margin-bottom:6px}
+.record-title{font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-.01em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;padding:16px 0}
+.fields dt{font-size:12px;color:var(--muted);margin-bottom:3px}
+.fields dd{font-size:14px}
+.proof{border-top:1px solid var(--border)}
+.proof summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;font-size:14px;color:var(--text)}
+.proof summary::-webkit-details-marker{display:none}
+.proof summary:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:var(--r-sm)}
+.proof[open] summary svg{transform:rotate(180deg)}
+.mono-fields{padding-top:4px}
+.record-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:12px;font-size:12px}
+.muted{color:var(--muted)}
+/* lock-in signature motion */
+.lockin .seal-core{transform-origin:24px 24px;animation:lock var(--t-slow) var(--ease-lock) 400ms both}
+@keyframes lock{0%{transform:scale(0) rotate(-45deg);opacity:0}100%{transform:none;opacity:1}}
+.cursor rect{animation:blink 1.2s steps(1) infinite 2s}@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer.pagefoot{padding:32px 48px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+/* ---------- responsive ---------- */
+@media (max-width:1023px){
+  .intro h1,.intro p.why{grid-column:1/13} .intro .tag{grid-column:1/13}
+  .spec h2,.spec .body{grid-column:1/13}
+  .hero-copy,.hero-side{grid-column:1/13} .hero-side{align-items:flex-start;gap:24px}
+  .span-5,.span-6,.span-7{grid-column:1/13}
+  .ctables,.typepair{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .topnav{padding:16px;flex-wrap:wrap;gap:12px} .topnav nav{margin-left:0;flex-wrap:wrap}
+  .intro,.spec{padding:40px 16px} .panel-inner{padding:24px 16px 40px}
+  .intro h1{font-size:38px} .intro .tag b{font-size:44px}
+  .hero{padding:32px 20px} .display{font-size:36px}
+  .hero-texture{inset:0 0 0 30%} .hero-seal svg{width:96px;height:96px}
+  .sw-row{grid-template-columns:repeat(4,1fr)}
+  .states{grid-template-columns:repeat(3,1fr)}
+  .fields{grid-template-columns:1fr}
+  .sizes{gap:20px}
+  .btn-row .btn{flex:1 1 auto}
+  footer.pagefoot{flex-direction:column;gap:8px;padding:24px 16px}
+}
+</style>
+</head>
+<body>
+<div class="chrome">
+  <header class="topnav">
+    <span class="crumb">Cipher · Brand directions · Step 1</span>
+    <nav aria-label="Directions"><a href="a-bedrock.html"><span class="mono">A</span> Bedrock</a><a href="b-red-earth.html"><span class="mono">B</span> Red Earth</a><a href="c-signal.html" aria-current="page"><span class="mono">C</span> Signal</a></nav>
+  </header>
+  <section class="intro">
+    <div class="tag">Direction<b>C</b></div>
+    <h1>Signal</h1>
+    <p class="why">Mission control for trust: sharp corners, visible grid lines and a chartreuse signal that lights up only when something is verified or live. Imigongo chevrons are compressed into a square tile that reads like a cipher key, and Schibsted Grotesk with Plex Mono gives it a data-first voice.</p>
+  </section>
+  <section class="spec" aria-label="Color">
+    <h2>Color</h2>
+    <div class="body">
+      <p class="overline">Dark (hero mode)</p><div class="sw-row"><div class="sw"><span style="background:#0B0C0D"></span><b>Base</b><code>#0B0C0D</code></div><div class="sw"><span style="background:#121415"></span><b>Surface 1</b><code>#121415</code></div><div class="sw"><span style="background:#191C1E"></span><b>Surface 2</b><code>#191C1E</code></div><div class="sw"><span style="background:#212427"></span><b>Surface 3</b><code>#212427</code></div><div class="sw"><span style="background:#2A2E31"></span><b>Border</b><code>#2A2E31</code></div><div class="sw"><span style="background:#9CA2A2"></span><b>Muted</b><code>#9CA2A2</code></div><div class="sw"><span style="background:#EEF0EC"></span><b>Text</b><code>#EEF0EC</code></div></div><div class="sw-row"><div class="sw"><span style="background:#D2EF4B"></span><b>Accent</b><code>#D2EF4B</code></div><div class="sw"><span style="background:#F07D6E"></span><b>Danger</b><code>#F07D6E</code></div><div class="sw"><span style="background:#EDB24E"></span><b>Warning</b><code>#EDB24E</code></div><div class="sw"><span style="background:#80B4D8"></span><b>Info</b><code>#80B4D8</code></div></div>
+      <p class="overline" style="margin-top:16px">Light</p><div class="sw-row"><div class="sw"><span style="background:#F3F3EF"></span><b>Base</b><code>#F3F3EF</code></div><div class="sw"><span style="background:#FAFAF7"></span><b>Surface 1</b><code>#FAFAF7</code></div><div class="sw"><span style="background:#E9E9E3"></span><b>Surface 2</b><code>#E9E9E3</code></div><div class="sw"><span style="background:#DFE0D8"></span><b>Surface 3</b><code>#DFE0D8</code></div><div class="sw"><span style="background:#D0D1C8"></span><b>Border</b><code>#D0D1C8</code></div><div class="sw"><span style="background:#555B5C"></span><b>Muted</b><code>#555B5C</code></div><div class="sw"><span style="background:#0F1112"></span><b>Text</b><code>#0F1112</code></div></div><div class="sw-row"><div class="sw"><span style="background:#D2EF4B"></span><b>Accent</b><code>#D2EF4B</code></div><div class="sw"><span style="background:#B2362A"></span><b>Danger</b><code>#B2362A</code></div><div class="sw"><span style="background:#845500"></span><b>Warning</b><code>#845500</code></div><div class="sw"><span style="background:#2B6290"></span><b>Info</b><code>#2B6290</code></div></div>
+      <p class="muted" style="font-size:13px;margin-top:8px">One accent, Signal, meaning verified, primary action and live. Nothing else uses it.</p>
+      <div class="ctables">
+        <div><h3>Contrast, dark</h3><table><tr><td><span class="pair" style="background:#0B0C0D;color:#EEF0EC">Aa</span>Text on base</td><td class="num">17.07:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#191C1E;color:#EEF0EC">Aa</span>Text on raised surface</td><td class="num">14.93:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#0B0C0D;color:#9CA2A2">Aa</span>Muted text on base</td><td class="num">7.55:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#191C1E;color:#9CA2A2">Aa</span>Muted text on raised</td><td class="num">6.61:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#0B0C0D;color:#D2EF4B">Aa</span>Accent text on base</td><td class="num">15.09:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#D2EF4B;color:#0B0C0D">Aa</span>Label on accent button</td><td class="num">15.09:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#0B0C0D;color:#F07D6E">Aa</span>Danger text on base</td><td class="num">7.33:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#0B0C0D;color:#EDB24E">Aa</span>Warning text on base</td><td class="num">10.33:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#0B0C0D;color:#80B4D8">Aa</span>Info text on base</td><td class="num">8.80:1</td><td class="grade grade-aaa">AAA</td></tr></table></div>
+        <div><h3>Contrast, light</h3><table><tr><td><span class="pair" style="background:#F3F3EF;color:#0F1112">Aa</span>Text on base</td><td class="num">17.02:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#E9E9E3;color:#0F1112">Aa</span>Text on raised surface</td><td class="num">15.53:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#F3F3EF;color:#555B5C">Aa</span>Muted text on base</td><td class="num">6.22:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#E9E9E3;color:#555B5C">Aa</span>Muted text on raised</td><td class="num">5.67:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#F3F3EF;color:#4B5E00">Aa</span>Accent text on base</td><td class="num">6.51:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#D2EF4B;color:#0F1112">Aa</span>Label on accent button</td><td class="num">14.59:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#F3F3EF;color:#B2362A">Aa</span>Danger text on base</td><td class="num">5.47:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#F3F3EF;color:#845500">Aa</span>Warning text on base</td><td class="num">5.75:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#F3F3EF;color:#2B6290">Aa</span>Info text on base</td><td class="num">5.80:1</td><td class="grade grade-aa">AA</td></tr></table></div>
+      </div>
+    </div>
+  </section>
+  <section class="spec" aria-label="Typography">
+    <h2>Type pair</h2>
+    <div class="body typepair">
+      <div><p class="spec-name">Schibsted Grotesk · UI and display</p>
+        <p class="big">Proof, not promises.</p>
+        <p class="mid">Ubutaka bwawe, bwemejwe. Votre terrain, vérifié. Plain sentences in three languages, with room for French and Kinyarwanda to run 40% longer.</p></div>
+      <div><p class="spec-name">IBM Plex Mono · hashes, IDs, amounts</p>
+        <p class="monobig">RWF 18,500,000</p>
+        <p class="monosm">UPI 1/02/05/03/3417<br>0x7f3a9b02c4e1d8a55e19c21<br>PERMIT-2026-00418 · $5,000.00</p></div>
+    </div>
+  </section>
+</div>
+
+  <section class="panel theme-dark" style="--bg:#0B0C0D;--s1:#121415;--s2:#191C1E;--s3:#212427;--border:#2A2E31;--text:#EEF0EC;--muted:#9CA2A2;--accent:#D2EF4B;--on-accent:#0B0C0D;--accent-text:#D2EF4B;--accent-edge:#D2EF4B;--danger:#F07D6E;--warning:#EDB24E;--info:#80B4D8;--r-sm:2px;--r-md:3px;--r-lg:4px;" aria-label="Dark theme">
+    <div class="panel-inner">
+      <div class="panel-label"><span class="overline">Dark mode</span></div>
+      
+    <section class="hero" aria-label="Hero sample">
+      <div class="hero-texture" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="overline">Cipher Permit</p>
+        <h2 class="display">Your agents act. You can prove they were allowed to.</h2>
+        <p class="lead">Issue a signed permission slip to an AI agent: spend up to $5,000, office supplies only, until 31 December. Every action is checked against it. Revoke it and everyone sees.</p>
+        <div class="btn-row">
+          <button class="btn primary lg">Issue a permission</button>
+          <button class="btn secondary lg">Read the docs</button>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-seal"><svg class="seal lockin" width="168" height="168" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg></div>
+        <dl class="hero-stats">
+          <div><dt>Records verified</dt><dd class="num">48,213</dd></div>
+          <div><dt>Median check</dt><dd class="num">1.8 s</dd></div>
+        </dl>
+      </div>
+    </section>
+      <div class="grid">
+        <div class="cell span-5">
+          <p class="overline">Wordmark and monogram</p>
+          <div class="logo-lockups">
+            <span class="wordmark" style="font-size:52px" role="img" aria-label="Cipher">C<svg class="wm-glyph cursor" viewBox="0 0 26 72" style="width:0.36em" aria-hidden="true"><rect x="0" y="0" width="26" height="72" fill="var(--accent)"/></svg>PHER</span>
+            <div class="mono-tile"><svg class="seal " width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg></div>
+            <div class="lockup-sm"><svg class="seal " width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="4.2"/><polygon class="seal-core" points="15,15 33,15 33,33 15,33" fill="var(--accent-text)"/></svg><span class="wordmark" style="font-size:20px" role="img" aria-label="Cipher">C<svg class="wm-glyph cursor" viewBox="0 0 26 72" style="width:0.36em" aria-hidden="true"><rect x="0" y="0" width="26" height="72" fill="var(--accent)"/></svg>PHER</span></div>
+          </div>
+        </div>
+        <div class="cell span-7">
+          <p class="overline">Cipher Seal: states</p>
+          <div class="states"><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg><span>Verified</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Pending"><title>Pending</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--info)" stroke-width="3" stroke-dasharray="5 4"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--info)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--info)" opacity="0.45"/></svg><span>Pending</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Unverified"><title>Unverified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--muted)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linejoin="miter"/></svg><span>Unverified</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Revoked"><title>Revoked</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--danger)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--danger)" stroke-width="3" stroke-linejoin="miter"/><polygon points="19,19 29,19 29,29 19,29" fill="none" stroke="var(--danger)" stroke-width="1.6"/><line x1="6" y1="42" x2="42" y2="6" stroke="var(--danger)" stroke-width="3" stroke-linecap="square"/></svg><span>Revoked</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Expired"><title>Expired</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linejoin="miter"/><polygon points="19,19 29,19 29,29 19,29" fill="none" stroke="var(--muted)" stroke-width="1.6"/></svg><span>Expired</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Disputed"><title>Disputed</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--warning)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--warning)" stroke-width="3" stroke-linejoin="miter"/><polygon points="19,19 29,19 29,29 19,29" fill="none" stroke="var(--warning)" stroke-width="1.6"/><polygon points="19,19 24,19 24,29 19,29" fill="var(--warning)"/></svg><span>Disputed</span></div></div>
+          <p class="overline" style="margin-top:24px">Sizes</p>
+          <div class="sizes"><div class="size"><svg class="seal " width="16" height="16" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="4.2"/><polygon class="seal-core" points="15,15 33,15 33,33 15,33" fill="var(--accent-text)"/></svg><span class="mono">16px</span></div><div class="size"><svg class="seal " width="24" height="24" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg><span class="mono">24px</span></div><div class="size"><svg class="seal " width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg><span class="mono">48px</span></div><div class="size"><svg class="seal " width="96" height="96" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg><span class="mono">96px</span></div></div>
+        </div>
+        <div class="cell span-6">
+          <p class="overline">Buttons</p>
+          
+    <div class="btn-row">
+      <button class="btn primary">Verify a plot</button>
+      <button class="btn primary is-hover">Hover</button>
+      <button class="btn primary is-focus">Focus</button>
+      <button class="btn primary" aria-busy="true"><svg class="spin" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="26 12"/></svg>Checking</button>
+      <button class="btn primary" disabled>Disabled</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn secondary">Download proof</button>
+      <button class="btn ghost">View history</button>
+      <button class="btn destructive">Revoke permission</button>
+      <button class="btn link">Technical proof</button>
+    </div>
+        </div>
+        <div class="cell span-6">
+          <p class="overline">Verified record card</p>
+          
+    <article class="card record" aria-labelledby="rec-Cdark">
+      <header class="record-head">
+        <svg class="seal lockin" width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg>
+        <div>
+          <p class="overline">Cipher Land record</p>
+          <h3 id="rec-Cdark" class="record-title">Verified. Owned by Jean Mukamana since March 2019.</h3>
+        </div>
+      </header>
+      <dl class="fields">
+        <div><dt>Plot number (UPI)</dt><dd class="mono">1/02/05/03/3417</dd></div>
+        <div><dt>Location</dt><dd>Kimironko, Gasabo</dd></div>
+        <div><dt>Area</dt><dd class="num">612 m²</dd></div>
+        <div><dt>Last transfer</dt><dd class="num">14 Mar 2019 · RWF 18,500,000</dd></div>
+      </dl>
+      <details class="proof">
+        <summary><span>Technical proof</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></summary>
+        <dl class="fields mono-fields">
+          <div><dt>Record hash</dt><dd class="mono">0x7f3a…e19c21</dd></div>
+          <div><dt>Block</dt><dd class="mono">4,812,077</dd></div>
+        </dl>
+      </details>
+      <footer class="record-foot"><span class="muted">Checked 11 Dec 2026, 21:04 CAT</span><button class="btn link sm">Share link</button></footer>
+    </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel theme-light" style="--bg:#F3F3EF;--s1:#FAFAF7;--s2:#E9E9E3;--s3:#DFE0D8;--border:#D0D1C8;--text:#0F1112;--muted:#555B5C;--accent:#D2EF4B;--on-accent:#0F1112;--accent-text:#4B5E00;--accent-edge:#7F9614;--danger:#B2362A;--warning:#845500;--info:#2B6290;--r-sm:2px;--r-md:3px;--r-lg:4px;" aria-label="Light theme">
+    <div class="panel-inner">
+      <div class="panel-label"><span class="overline">Light mode</span></div>
+      
+    <section class="hero" aria-label="Hero sample">
+      <div class="hero-texture" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="overline">Cipher Permit</p>
+        <h2 class="display">Your agents act. You can prove they were allowed to.</h2>
+        <p class="lead">Issue a signed permission slip to an AI agent: spend up to $5,000, office supplies only, until 31 December. Every action is checked against it. Revoke it and everyone sees.</p>
+        <div class="btn-row">
+          <button class="btn primary lg">Issue a permission</button>
+          <button class="btn secondary lg">Read the docs</button>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-seal"><svg class="seal lockin" width="168" height="168" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg></div>
+        <dl class="hero-stats">
+          <div><dt>Records verified</dt><dd class="num">48,213</dd></div>
+          <div><dt>Median check</dt><dd class="num">1.8 s</dd></div>
+        </dl>
+      </div>
+    </section>
+      <div class="grid">
+        <div class="cell span-5">
+          <p class="overline">Wordmark and monogram</p>
+          <div class="logo-lockups">
+            <span class="wordmark" style="font-size:52px" role="img" aria-label="Cipher">C<svg class="wm-glyph cursor" viewBox="0 0 26 72" style="width:0.36em" aria-hidden="true"><rect x="0" y="0" width="26" height="72" fill="var(--accent)"/></svg>PHER</span>
+            <div class="mono-tile"><svg class="seal " width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg></div>
+            <div class="lockup-sm"><svg class="seal " width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="4.2"/><polygon class="seal-core" points="15,15 33,15 33,33 15,33" fill="var(--accent-text)"/></svg><span class="wordmark" style="font-size:20px" role="img" aria-label="Cipher">C<svg class="wm-glyph cursor" viewBox="0 0 26 72" style="width:0.36em" aria-hidden="true"><rect x="0" y="0" width="26" height="72" fill="var(--accent)"/></svg>PHER</span></div>
+          </div>
+        </div>
+        <div class="cell span-7">
+          <p class="overline">Cipher Seal: states</p>
+          <div class="states"><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg><span>Verified</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Pending"><title>Pending</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--info)" stroke-width="3" stroke-dasharray="5 4"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--info)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--info)" opacity="0.45"/></svg><span>Pending</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Unverified"><title>Unverified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--muted)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linejoin="miter"/></svg><span>Unverified</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Revoked"><title>Revoked</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--danger)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--danger)" stroke-width="3" stroke-linejoin="miter"/><polygon points="19,19 29,19 29,29 19,29" fill="none" stroke="var(--danger)" stroke-width="1.6"/><line x1="6" y1="42" x2="42" y2="6" stroke="var(--danger)" stroke-width="3" stroke-linecap="square"/></svg><span>Revoked</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Expired"><title>Expired</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linejoin="miter"/><polygon points="19,19 29,19 29,29 19,29" fill="none" stroke="var(--muted)" stroke-width="1.6"/></svg><span>Expired</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Disputed"><title>Disputed</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--warning)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--warning)" stroke-width="3" stroke-linejoin="miter"/><polygon points="19,19 29,19 29,29 19,29" fill="none" stroke="var(--warning)" stroke-width="1.6"/><polygon points="19,19 24,19 24,29 19,29" fill="var(--warning)"/></svg><span>Disputed</span></div></div>
+          <p class="overline" style="margin-top:24px">Sizes</p>
+          <div class="sizes"><div class="size"><svg class="seal " width="16" height="16" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="4.2"/><polygon class="seal-core" points="15,15 33,15 33,33 15,33" fill="var(--accent-text)"/></svg><span class="mono">16px</span></div><div class="size"><svg class="seal " width="24" height="24" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg><span class="mono">24px</span></div><div class="size"><svg class="seal " width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg><span class="mono">48px</span></div><div class="size"><svg class="seal " width="96" height="96" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg><span class="mono">96px</span></div></div>
+        </div>
+        <div class="cell span-6">
+          <p class="overline">Buttons</p>
+          
+    <div class="btn-row">
+      <button class="btn primary">Verify a plot</button>
+      <button class="btn primary is-hover">Hover</button>
+      <button class="btn primary is-focus">Focus</button>
+      <button class="btn primary" aria-busy="true"><svg class="spin" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="26 12"/></svg>Checking</button>
+      <button class="btn primary" disabled>Disabled</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn secondary">Download proof</button>
+      <button class="btn ghost">View history</button>
+      <button class="btn destructive">Revoke permission</button>
+      <button class="btn link">Technical proof</button>
+    </div>
+        </div>
+        <div class="cell span-6">
+          <p class="overline">Verified record card</p>
+          
+    <article class="card record" aria-labelledby="rec-Clight">
+      <header class="record-head">
+        <svg class="seal lockin" width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><rect x="3" y="3" width="42" height="42" fill="none" stroke="var(--accent-text)" stroke-width="3"/><polygon points="24,9 39,24 24,39 9,24" fill="none" stroke="var(--accent-text)" stroke-width="3" stroke-linejoin="miter"/><polygon class="seal-core" points="19,19 29,19 29,29 19,29" fill="var(--accent-text)"/></svg>
+        <div>
+          <p class="overline">Cipher Land record</p>
+          <h3 id="rec-Clight" class="record-title">Verified. Owned by Jean Mukamana since March 2019.</h3>
+        </div>
+      </header>
+      <dl class="fields">
+        <div><dt>Plot number (UPI)</dt><dd class="mono">1/02/05/03/3417</dd></div>
+        <div><dt>Location</dt><dd>Kimironko, Gasabo</dd></div>
+        <div><dt>Area</dt><dd class="num">612 m²</dd></div>
+        <div><dt>Last transfer</dt><dd class="num">14 Mar 2019 · RWF 18,500,000</dd></div>
+      </dl>
+      <details class="proof">
+        <summary><span>Technical proof</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></summary>
+        <dl class="fields mono-fields">
+          <div><dt>Record hash</dt><dd class="mono">0x7f3a…e19c21</dd></div>
+          <div><dt>Block</dt><dd class="mono">4,812,077</dd></div>
+        </dl>
+      </details>
+      <footer class="record-foot"><span class="muted">Checked 11 Dec 2026, 21:04 CAT</span><button class="btn link sm">Share link</button></footer>
+    </article>
+        </div>
+      </div>
+    </div>
+  </section>
+<div class="chrome"><footer class="pagefoot"><span>Mood page only. Wordmark details are sketches set in Schibsted Grotesk; final letterforms get drawn in Step 2.</span><span class="mono">Direction C of 3</span></footer></div>
+</body>
+</html>

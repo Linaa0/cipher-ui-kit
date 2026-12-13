@@ -1,0 +1,35 @@
+{
+  "name": "cipher-ui-kit",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "tokens": "node tokens/build.mjs",
+    "dev": "npm run tokens && next dev",
+    "build": "npm run tokens && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "shots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@radix-ui/react-toggle-group": "^1.2.4",
+    "@radix-ui/react-tooltip": "^1.4.4",
+    "clsx": "^2.1.1",
+    "geist": "^1.10.0",
+    "lucide-react": "^1.90.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.63.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

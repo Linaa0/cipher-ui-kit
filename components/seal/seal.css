@@ -1,0 +1,44 @@
+/* The Cipher Seal: lock-in signature motion and loader. Durations and easings come from tokens. */
+
+.cx-seal { display: inline-block; flex: none; overflow: visible; }
+
+/* Lock-in: rings settle from the outside in, then the core turns and locks with the one overshoot
+   curve in the system. Total 580ms. Only ever plays when a record becomes Verified. */
+.cx-seal[data-animate="lock"] .cx-seal-ring,
+.cx-seal[data-animate="lock"] .cx-seal-core {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+.cx-seal[data-animate="lock"] .cx-seal-ring {
+  animation: cx-seal-ring var(--cx-duration-slow) var(--cx-ease-standard) both;
+}
+.cx-seal[data-animate="lock"] .cx-seal-ring-1 { animation-delay: var(--cx-duration-instant); }
+.cx-seal[data-animate="lock"] .cx-seal-core {
+  animation: cx-seal-core var(--cx-duration-base) var(--cx-ease-lock) both;
+  animation-delay: var(--cx-duration-slow);
+}
+@keyframes cx-seal-ring {
+  from { opacity: 0; transform: scale(1.18); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cx-seal-core {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.2); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Loader: outside in, 1.2s loop. */
+.cx-loader-step { opacity: 0.25; animation: cx-loader 1200ms var(--cx-ease-standard) infinite; }
+.cx-loader-step-1 { animation-delay: 150ms; }
+.cx-loader-step-2 { animation-delay: 300ms; }
+@keyframes cx-loader {
+  0%, 100% { opacity: 0.25; }
+  25% { opacity: 1; }
+  55% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-seal[data-animate="lock"] .cx-seal-ring,
+  .cx-seal[data-animate="lock"] .cx-seal-core { animation: none; }
+  .cx-loader-step { animation: none; opacity: 1; }
+  .cx-loader-step-0 { opacity: 0.5; }
+}

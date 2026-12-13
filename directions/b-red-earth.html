@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cipher direction B: Red Earth</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--sans:'Instrument Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease-out:cubic-bezier(.2,.8,.2,1);--ease-lock:cubic-bezier(.5,0,.1,1.4);
+  --t-fast:140ms;--t-base:220ms;--t-slow:360ms;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:#0A0A0A;color:#EDEBE5;font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased}
+.num,dd.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+button{font:inherit}
+/* ---------- page chrome (dark) ---------- */
+.chrome{--bg:#110E0C;--s1:#191512;--s2:#211C18;--s3:#2A241F;--border:#352E28;--text:#F4EEE6;--muted:#AEA59B;--accent:#E36B40;--on-accent:#160904;--accent-text:#EE8763;--accent-edge:#E36B40;--danger:#E46C86;--warning:#D8B158;--info:#8CAAC3;--r-sm:6px;--r-md:10px;--r-lg:16px;background:var(--bg);color:var(--text);}
+.topnav{display:flex;align-items:center;gap:32px;padding:20px 48px;border-bottom:1px solid var(--border)}
+.topnav .crumb{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.topnav nav{display:flex;gap:4px;margin-left:auto}
+.topnav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:var(--r-md);min-height:36px;display:inline-flex;align-items:center;gap:8px}
+.topnav a:hover{color:var(--text);background:var(--s2)}
+.topnav a[aria-current]{color:var(--text);background:var(--s2);box-shadow:inset 0 0 0 1px var(--border)}
+.topnav a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.intro{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:72px 48px 56px;border-bottom:1px solid var(--border)}
+.intro .tag{grid-column:1/4;font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:12px}
+.intro .tag b{display:block;font-size:64px;line-height:1;color:var(--text);font-family:var(--sans);font-weight:500;letter-spacing:-.04em;margin-top:12px}
+.intro h1{grid-column:4/10;font-size:56px;line-height:1.02;letter-spacing:-0.025em;font-weight:600}
+.intro p.why{grid-column:4/10;font-size:18px;line-height:1.55;color:var(--muted);margin-top:20px;max-width:62ch}
+.spec{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:48px;border-bottom:1px solid var(--border)}
+.spec h2{grid-column:1/4;font-size:13px;font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.spec .body{grid-column:4/13}
+.sw-row{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-bottom:16px}
+.sw{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.sw span{height:56px;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px rgba(128,128,128,.25)}
+.sw b{font-weight:500} .sw code{font-family:var(--mono);color:var(--muted);font-size:11px}
+.ctables{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+.ctables h3{font-size:13px;font-weight:500;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:7px 0;border-bottom:1px solid var(--border)}
+td.num{text-align:right;font-family:var(--mono);width:84px}
+td.grade{text-align:right;font-family:var(--mono);font-size:11px;width:48px;color:var(--muted)}
+td.grade-aaa,td.grade-aa{color:var(--text)}
+.pair{display:inline-grid;place-items:center;width:28px;height:20px;border-radius:var(--r-sm);font-size:11px;font-weight:600;margin-right:10px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.3)}
+.typepair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.typepair .spec-name{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:12px}
+.typepair .big{font-size:48px;line-height:1.05;letter-spacing:-0.025em;font-weight:600}
+.typepair .mid{font-size:16px;line-height:1.55;color:var(--muted);margin-top:12px;max-width:46ch}
+.typepair .monobig{font-family:var(--mono);font-size:22px;line-height:1.4}
+.typepair .monosm{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7}
+/* ---------- themed panels ---------- */
+.panel{background:var(--bg);color:var(--text);border-bottom:1px solid var(--border)}
+.panel-inner{padding:40px 48px 56px}
+.panel-label{margin-bottom:24px}
+.overline{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:56px 48px;background:var(--s1);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:24px}
+.hero-texture{position:absolute;inset:0 0 0 58%;background-image:url("data:image/svg+xml,%3Csvg%20%20width%3D%2264%22%20height%3D%2264%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%3E%3Cpolygon%20points%3D%2224.00%2C1.50%2027.61%2C5.86%2032.61%2C3.21%2034.28%2C8.62%2039.91%2C8.09%2039.38%2C13.72%2044.79%2C15.39%2042.14%2C20.39%2046.50%2C24.00%2042.14%2C27.61%2044.79%2C32.61%2039.38%2C34.28%2039.91%2C39.91%2034.28%2C39.38%2032.61%2C44.79%2027.61%2C42.14%2024.00%2C46.50%2020.39%2C42.14%2015.39%2C44.79%2013.72%2C39.38%208.09%2C39.91%208.62%2C34.28%203.21%2C32.61%205.86%2C27.61%201.50%2C24.00%205.86%2C20.39%203.21%2C15.39%208.62%2C13.72%208.09%2C8.09%2013.72%2C8.62%2015.39%2C3.21%2020.39%2C5.86%22%20fill%3D%22none%22%20stroke%3D%22%23888%22%20stroke-width%3D%222.55%22%20stroke-linejoin%3D%22miter%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2212.5%22%20fill%3D%22none%22%20stroke%3D%22%23888%22%20stroke-width%3D%222.10%22/%3E%3C/svg%3E");background-size:64px 64px;opacity:.07;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.hero-copy{grid-column:1/8;position:relative}
+.hero-copy .overline{color:var(--accent-text)}
+.display{font-size:52px;line-height:1.04;letter-spacing:-0.025em;font-weight:600;max-width:16ch}
+.lead{font-size:17px;line-height:1.55;color:var(--muted);margin:20px 0 32px;max-width:54ch}
+.hero-side{grid-column:9/13;position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.hero-seal{padding:8px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;border-top:1px solid var(--border);padding-top:16px}
+.hero-stats dt{font-size:12px;color:var(--muted)} .hero-stats dd{font-size:24px;font-weight:500;margin-top:4px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.cell{background:var(--s1);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px}
+.span-5{grid-column:span 5} .span-6{grid-column:span 6} .span-7{grid-column:span 7}
+.wordmark{display:inline-flex;align-items:baseline;font-weight:600;letter-spacing:0.06em;line-height:1;color:var(--text)}
+.wm-glyph{height:0.72em;margin:0 0.02em;overflow:visible}
+.logo-lockups{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.mono-tile{width:72px;height:72px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--border);border-radius:var(--r-lg)}
+.lockup-sm{display:flex;align-items:center;gap:8px}
+.states{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 4px;background:var(--s2);border-radius:var(--r-md);font-size:12px;color:var(--muted)}
+.sizes{display:flex;align-items:flex-end;gap:32px}
+.size{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+/* buttons */
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;font-size:15px;font-weight:500;border-radius:var(--r-md);border:1px solid transparent;cursor:pointer;
+  transition:background var(--t-fast) var(--ease-out),border-color var(--t-fast) var(--ease-out),transform 80ms var(--ease-out)}
+.btn.lg{min-height:52px;padding:0 24px;font-size:16px}
+.btn.sm{min-height:32px;padding:0 4px;font-size:13px}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent-edge)}
+.btn.primary:hover,.btn.primary.is-hover{filter:brightness(1.08)}
+.theme-light .btn.primary:hover,.theme-light .btn.primary.is-hover{filter:brightness(.92)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.btn.is-focus{outline:2px solid var(--text);outline-offset:3px}
+.btn[disabled]{background:var(--s3);color:var(--muted);border-color:var(--border);cursor:not-allowed;filter:none}
+.btn[aria-busy]{cursor:progress}
+.btn.secondary{background:var(--s2);color:var(--text);border-color:var(--border)}
+.btn.secondary:hover{background:var(--s3)}
+.btn.ghost{background:transparent;color:var(--text)}
+.btn.ghost:hover{background:var(--s2)}
+.btn.destructive{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.destructive:hover{background:var(--s2)}
+.btn.link{background:none;color:var(--accent-text);padding:0 2px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* record card */
+.card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px}
+.record-head{display:flex;gap:16px;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.record-head .overline{margin-bottom:6px}
+.record-title{font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-.01em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;padding:16px 0}
+.fields dt{font-size:12px;color:var(--muted);margin-bottom:3px}
+.fields dd{font-size:14px}
+.proof{border-top:1px solid var(--border)}
+.proof summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;font-size:14px;color:var(--text)}
+.proof summary::-webkit-details-marker{display:none}
+.proof summary:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:var(--r-sm)}
+.proof[open] summary svg{transform:rotate(180deg)}
+.mono-fields{padding-top:4px}
+.record-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:12px;font-size:12px}
+.muted{color:var(--muted)}
+/* lock-in signature motion */
+.lockin .seal-core{transform-origin:24px 24px;animation:lock var(--t-slow) var(--ease-lock) 400ms both}
+@keyframes lock{0%{transform:scale(0) rotate(-45deg);opacity:0}100%{transform:none;opacity:1}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer.pagefoot{padding:32px 48px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+/* ---------- responsive ---------- */
+@media (max-width:1023px){
+  .intro h1,.intro p.why{grid-column:1/13} .intro .tag{grid-column:1/13}
+  .spec h2,.spec .body{grid-column:1/13}
+  .hero-copy,.hero-side{grid-column:1/13} .hero-side{align-items:flex-start;gap:24px}
+  .span-5,.span-6,.span-7{grid-column:1/13}
+  .ctables,.typepair{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .topnav{padding:16px;flex-wrap:wrap;gap:12px} .topnav nav{margin-left:0;flex-wrap:wrap}
+  .intro,.spec{padding:40px 16px} .panel-inner{padding:24px 16px 40px}
+  .intro h1{font-size:38px} .intro .tag b{font-size:44px}
+  .hero{padding:32px 20px} .display{font-size:36px}
+  .hero-texture{inset:0 0 0 30%} .hero-seal svg{width:96px;height:96px}
+  .sw-row{grid-template-columns:repeat(4,1fr)}
+  .states{grid-template-columns:repeat(3,1fr)}
+  .fields{grid-template-columns:1fr}
+  .sizes{gap:20px}
+  .btn-row .btn{flex:1 1 auto}
+  footer.pagefoot{flex-direction:column;gap:8px;padding:24px 16px}
+}
+</style>
+</head>
+<body>
+<div class="chrome">
+  <header class="topnav">
+    <span class="crumb">Cipher · Brand directions · Step 1</span>
+    <nav aria-label="Directions"><a href="a-bedrock.html"><span class="mono">A</span> Bedrock</a><a href="b-red-earth.html" aria-current="page"><span class="mono">B</span> Red Earth</a><a href="c-signal.html"><span class="mono">C</span> Signal</a></nav>
+  </header>
+  <section class="intro">
+    <div class="tag">Direction<b>B</b></div>
+    <h1>Red Earth</h1>
+    <p class="why">Rooted in the clay, black and white of Imigongo panels from Nyakarambi, then stripped back to something a central bank would sign off. The terracotta accent and the zigzag stamp ring feel unmistakably Rwandan, while Instrument Sans keeps the tone institutional and warm.</p>
+  </section>
+  <section class="spec" aria-label="Color">
+    <h2>Color</h2>
+    <div class="body">
+      <p class="overline">Dark (hero mode)</p><div class="sw-row"><div class="sw"><span style="background:#110E0C"></span><b>Base</b><code>#110E0C</code></div><div class="sw"><span style="background:#191512"></span><b>Surface 1</b><code>#191512</code></div><div class="sw"><span style="background:#211C18"></span><b>Surface 2</b><code>#211C18</code></div><div class="sw"><span style="background:#2A241F"></span><b>Surface 3</b><code>#2A241F</code></div><div class="sw"><span style="background:#352E28"></span><b>Border</b><code>#352E28</code></div><div class="sw"><span style="background:#AEA59B"></span><b>Muted</b><code>#AEA59B</code></div><div class="sw"><span style="background:#F4EEE6"></span><b>Text</b><code>#F4EEE6</code></div></div><div class="sw-row"><div class="sw"><span style="background:#E36B40"></span><b>Accent</b><code>#E36B40</code></div><div class="sw"><span style="background:#E46C86"></span><b>Danger</b><code>#E46C86</code></div><div class="sw"><span style="background:#D8B158"></span><b>Warning</b><code>#D8B158</code></div><div class="sw"><span style="background:#8CAAC3"></span><b>Info</b><code>#8CAAC3</code></div></div>
+      <p class="overline" style="margin-top:16px">Light</p><div class="sw-row"><div class="sw"><span style="background:#F5EFE6"></span><b>Base</b><code>#F5EFE6</code></div><div class="sw"><span style="background:#FBF7F1"></span><b>Surface 1</b><code>#FBF7F1</code></div><div class="sw"><span style="background:#EDE5D9"></span><b>Surface 2</b><code>#EDE5D9</code></div><div class="sw"><span style="background:#E3D9CB"></span><b>Surface 3</b><code>#E3D9CB</code></div><div class="sw"><span style="background:#D8CDBD"></span><b>Border</b><code>#D8CDBD</code></div><div class="sw"><span style="background:#615649"></span><b>Muted</b><code>#615649</code></div><div class="sw"><span style="background:#1B1613"></span><b>Text</b><code>#1B1613</code></div></div><div class="sw-row"><div class="sw"><span style="background:#A8441D"></span><b>Accent</b><code>#A8441D</code></div><div class="sw"><span style="background:#A0243F"></span><b>Danger</b><code>#A0243F</code></div><div class="sw"><span style="background:#7C5C00"></span><b>Warning</b><code>#7C5C00</code></div><div class="sw"><span style="background:#355D7F"></span><b>Info</b><code>#355D7F</code></div></div>
+      <p class="muted" style="font-size:13px;margin-top:8px">One accent, Terracotta, meaning verified, primary action and live. Nothing else uses it.</p>
+      <div class="ctables">
+        <div><h3>Contrast, dark</h3><table><tr><td><span class="pair" style="background:#110E0C;color:#F4EEE6">Aa</span>Text on base</td><td class="num">16.68:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#211C18;color:#F4EEE6">Aa</span>Text on raised surface</td><td class="num">14.65:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#110E0C;color:#AEA59B">Aa</span>Muted text on base</td><td class="num">7.93:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#211C18;color:#AEA59B">Aa</span>Muted text on raised</td><td class="num">6.96:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#110E0C;color:#EE8763">Aa</span>Accent text on base</td><td class="num">7.58:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#E36B40;color:#160904">Aa</span>Label on accent button</td><td class="num">5.99:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#110E0C;color:#E46C86">Aa</span>Danger text on base</td><td class="num">6.22:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#110E0C;color:#D8B158">Aa</span>Warning text on base</td><td class="num">9.48:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#110E0C;color:#8CAAC3">Aa</span>Info text on base</td><td class="num">7.92:1</td><td class="grade grade-aaa">AAA</td></tr></table></div>
+        <div><h3>Contrast, light</h3><table><tr><td><span class="pair" style="background:#F5EFE6;color:#1B1613">Aa</span>Text on base</td><td class="num">15.69:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#EDE5D9;color:#1B1613">Aa</span>Text on raised surface</td><td class="num">14.36:1</td><td class="grade grade-aaa">AAA</td></tr><tr><td><span class="pair" style="background:#F5EFE6;color:#615649">Aa</span>Muted text on base</td><td class="num">6.26:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#EDE5D9;color:#615649">Aa</span>Muted text on raised</td><td class="num">5.73:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#F5EFE6;color:#A8441D">Aa</span>Accent text on base</td><td class="num">5.23:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#A8441D;color:#FBF7F1">Aa</span>Label on accent button</td><td class="num">5.61:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#F5EFE6;color:#A0243F">Aa</span>Danger text on base</td><td class="num">6.52:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#F5EFE6;color:#7C5C00">Aa</span>Warning text on base</td><td class="num">5.42:1</td><td class="grade grade-aa">AA</td></tr><tr><td><span class="pair" style="background:#F5EFE6;color:#355D7F">Aa</span>Info text on base</td><td class="num">6.08:1</td><td class="grade grade-aa">AA</td></tr></table></div>
+      </div>
+    </div>
+  </section>
+  <section class="spec" aria-label="Typography">
+    <h2>Type pair</h2>
+    <div class="body typepair">
+      <div><p class="spec-name">Instrument Sans · UI and display</p>
+        <p class="big">Proof, not promises.</p>
+        <p class="mid">Ubutaka bwawe, bwemejwe. Votre terrain, vérifié. Plain sentences in three languages, with room for French and Kinyarwanda to run 40% longer.</p></div>
+      <div><p class="spec-name">JetBrains Mono · hashes, IDs, amounts</p>
+        <p class="monobig">RWF 18,500,000</p>
+        <p class="monosm">UPI 1/02/05/03/3417<br>0x7f3a9b02c4e1d8a55e19c21<br>PERMIT-2026-00418 · $5,000.00</p></div>
+    </div>
+  </section>
+</div>
+
+  <section class="panel theme-dark" style="--bg:#110E0C;--s1:#191512;--s2:#211C18;--s3:#2A241F;--border:#352E28;--text:#F4EEE6;--muted:#AEA59B;--accent:#E36B40;--on-accent:#160904;--accent-text:#EE8763;--accent-edge:#E36B40;--danger:#E46C86;--warning:#D8B158;--info:#8CAAC3;--r-sm:6px;--r-md:10px;--r-lg:16px;" aria-label="Dark theme">
+    <div class="panel-inner">
+      <div class="panel-label"><span class="overline">Dark mode</span></div>
+      
+    <section class="hero" aria-label="Hero sample">
+      <div class="hero-texture" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="overline">Cipher Capital</p>
+        <h2 class="display">Real assets, verified before anyone invests.</h2>
+        <p class="lead">A 2 MW solar site in Nyagatare, rental housing in Kicukiro, a coffee washing station in Huye. Documents checked, risks flagged, every fact traceable to its source.</p>
+        <div class="btn-row">
+          <button class="btn primary lg">Start due diligence</button>
+          <button class="btn secondary lg">See a sample report</button>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-seal"><svg class="seal lockin" width="168" height="168" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg></div>
+        <dl class="hero-stats">
+          <div><dt>Records verified</dt><dd class="num">48,213</dd></div>
+          <div><dt>Median check</dt><dd class="num">1.8 s</dd></div>
+        </dl>
+      </div>
+    </section>
+      <div class="grid">
+        <div class="cell span-5">
+          <p class="overline">Wordmark and monogram</p>
+          <div class="logo-lockups">
+            <span class="wordmark" style="font-size:52px" role="img" aria-label="Cipher">CIP<svg class="wm-glyph" viewBox="0 0 54 72" style="width:0.75em" aria-hidden="true"><rect x="0" y="0" width="10.5" height="72" fill="currentColor"/><rect x="43.5" y="0" width="10.5" height="72" fill="currentColor"/><polyline points="10.5,28 27,40 43.5,28" fill="none" stroke="var(--accent-text)" stroke-width="9" stroke-linejoin="miter"/></svg>ER</span>
+            <div class="mono-tile"><svg class="seal " width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg></div>
+            <div class="lockup-sm"><svg class="seal " width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24.00,1.50 29.72,6.41 37.23,5.80 38.97,13.13 45.40,17.05 42.50,24.00 45.40,30.95 38.97,34.87 37.23,42.20 29.72,41.59 24.00,46.50 18.28,41.59 10.77,42.20 9.03,34.87 2.60,30.95 5.50,24.00 2.60,17.05 9.03,13.13 10.77,5.80 18.28,6.41" fill="none" stroke="var(--accent-text)" stroke-width="3.57" stroke-linejoin="miter"/><polygon class="seal-core" points="14,28 24,17 34,28 34,34 24,24 14,34" fill="var(--accent-text)"/></svg><span class="wordmark" style="font-size:20px" role="img" aria-label="Cipher">CIP<svg class="wm-glyph" viewBox="0 0 54 72" style="width:0.75em" aria-hidden="true"><rect x="0" y="0" width="10.5" height="72" fill="currentColor"/><rect x="43.5" y="0" width="10.5" height="72" fill="currentColor"/><polyline points="10.5,28 27,40 43.5,28" fill="none" stroke="var(--accent-text)" stroke-width="9" stroke-linejoin="miter"/></svg>ER</span></div>
+          </div>
+        </div>
+        <div class="cell span-7">
+          <p class="overline">Cipher Seal: states</p>
+          <div class="states"><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg><span>Verified</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Pending"><title>Pending</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--info)" stroke-width="2.55" stroke-linejoin="miter" stroke-dasharray="5 4"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--info)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--info)" opacity="0.45"/></svg><span>Pending</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Unverified"><title>Unverified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--muted)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--muted)" stroke-width="2.10"/></svg><span>Unverified</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Revoked"><title>Revoked</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--danger)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--danger)" stroke-width="2.10"/><polygon points="17,26 24,19 31,26 31,31 24,24 17,31" fill="none" stroke="var(--danger)" stroke-width="1.6"/><line x1="6" y1="42" x2="42" y2="6" stroke="var(--danger)" stroke-width="3" stroke-linecap="square"/></svg><span>Revoked</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Expired"><title>Expired</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--muted)" stroke-width="2.55" stroke-linejoin="miter" stroke-dasharray="2 5" stroke-linecap="round"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--muted)" stroke-width="2.10"/><polygon points="17,26 24,19 31,26 31,31 24,24 17,31" fill="none" stroke="var(--muted)" stroke-width="1.6"/></svg><span>Expired</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Disputed"><title>Disputed</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--warning)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--warning)" stroke-width="2.10"/><polygon points="17,26 24,19 31,26 31,31 24,24 17,31" fill="none" stroke="var(--warning)" stroke-width="1.6"/><polygon points="17,26 24,19 24,24 17,31" fill="var(--warning)"/></svg><span>Disputed</span></div></div>
+          <p class="overline" style="margin-top:24px">Sizes</p>
+          <div class="sizes"><div class="size"><svg class="seal " width="16" height="16" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 29.72,6.41 37.23,5.80 38.97,13.13 45.40,17.05 42.50,24.00 45.40,30.95 38.97,34.87 37.23,42.20 29.72,41.59 24.00,46.50 18.28,41.59 10.77,42.20 9.03,34.87 2.60,30.95 5.50,24.00 2.60,17.05 9.03,13.13 10.77,5.80 18.28,6.41" fill="none" stroke="var(--accent-text)" stroke-width="3.57" stroke-linejoin="miter"/><polygon class="seal-core" points="14,28 24,17 34,28 34,34 24,24 14,34" fill="var(--accent-text)"/></svg><span class="mono">16px</span></div><div class="size"><svg class="seal " width="24" height="24" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg><span class="mono">24px</span></div><div class="size"><svg class="seal " width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg><span class="mono">48px</span></div><div class="size"><svg class="seal " width="96" height="96" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg><span class="mono">96px</span></div></div>
+        </div>
+        <div class="cell span-6">
+          <p class="overline">Buttons</p>
+          
+    <div class="btn-row">
+      <button class="btn primary">Verify a plot</button>
+      <button class="btn primary is-hover">Hover</button>
+      <button class="btn primary is-focus">Focus</button>
+      <button class="btn primary" aria-busy="true"><svg class="spin" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="26 12"/></svg>Checking</button>
+      <button class="btn primary" disabled>Disabled</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn secondary">Download proof</button>
+      <button class="btn ghost">View history</button>
+      <button class="btn destructive">Revoke permission</button>
+      <button class="btn link">Technical proof</button>
+    </div>
+        </div>
+        <div class="cell span-6">
+          <p class="overline">Verified record card</p>
+          
+    <article class="card record" aria-labelledby="rec-Bdark">
+      <header class="record-head">
+        <svg class="seal lockin" width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg>
+        <div>
+          <p class="overline">Cipher Land record</p>
+          <h3 id="rec-Bdark" class="record-title">Verified. Owned by Jean Mukamana since March 2019.</h3>
+        </div>
+      </header>
+      <dl class="fields">
+        <div><dt>Plot number (UPI)</dt><dd class="mono">1/02/05/03/3417</dd></div>
+        <div><dt>Location</dt><dd>Kimironko, Gasabo</dd></div>
+        <div><dt>Area</dt><dd class="num">612 m²</dd></div>
+        <div><dt>Last transfer</dt><dd class="num">14 Mar 2019 · RWF 18,500,000</dd></div>
+      </dl>
+      <details class="proof">
+        <summary><span>Technical proof</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></summary>
+        <dl class="fields mono-fields">
+          <div><dt>Record hash</dt><dd class="mono">0x7f3a…e19c21</dd></div>
+          <div><dt>Block</dt><dd class="mono">4,812,077</dd></div>
+        </dl>
+      </details>
+      <footer class="record-foot"><span class="muted">Checked 11 Dec 2026, 21:04 CAT</span><button class="btn link sm">Share link</button></footer>
+    </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel theme-light" style="--bg:#F5EFE6;--s1:#FBF7F1;--s2:#EDE5D9;--s3:#E3D9CB;--border:#D8CDBD;--text:#1B1613;--muted:#615649;--accent:#A8441D;--on-accent:#FBF7F1;--accent-text:#A8441D;--accent-edge:#A8441D;--danger:#A0243F;--warning:#7C5C00;--info:#355D7F;--r-sm:6px;--r-md:10px;--r-lg:16px;" aria-label="Light theme">
+    <div class="panel-inner">
+      <div class="panel-label"><span class="overline">Light mode</span></div>
+      
+    <section class="hero" aria-label="Hero sample">
+      <div class="hero-texture" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="overline">Cipher Capital</p>
+        <h2 class="display">Real assets, verified before anyone invests.</h2>
+        <p class="lead">A 2 MW solar site in Nyagatare, rental housing in Kicukiro, a coffee washing station in Huye. Documents checked, risks flagged, every fact traceable to its source.</p>
+        <div class="btn-row">
+          <button class="btn primary lg">Start due diligence</button>
+          <button class="btn secondary lg">See a sample report</button>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-seal"><svg class="seal lockin" width="168" height="168" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg></div>
+        <dl class="hero-stats">
+          <div><dt>Records verified</dt><dd class="num">48,213</dd></div>
+          <div><dt>Median check</dt><dd class="num">1.8 s</dd></div>
+        </dl>
+      </div>
+    </section>
+      <div class="grid">
+        <div class="cell span-5">
+          <p class="overline">Wordmark and monogram</p>
+          <div class="logo-lockups">
+            <span class="wordmark" style="font-size:52px" role="img" aria-label="Cipher">CIP<svg class="wm-glyph" viewBox="0 0 54 72" style="width:0.75em" aria-hidden="true"><rect x="0" y="0" width="10.5" height="72" fill="currentColor"/><rect x="43.5" y="0" width="10.5" height="72" fill="currentColor"/><polyline points="10.5,28 27,40 43.5,28" fill="none" stroke="var(--accent-text)" stroke-width="9" stroke-linejoin="miter"/></svg>ER</span>
+            <div class="mono-tile"><svg class="seal " width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg></div>
+            <div class="lockup-sm"><svg class="seal " width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24.00,1.50 29.72,6.41 37.23,5.80 38.97,13.13 45.40,17.05 42.50,24.00 45.40,30.95 38.97,34.87 37.23,42.20 29.72,41.59 24.00,46.50 18.28,41.59 10.77,42.20 9.03,34.87 2.60,30.95 5.50,24.00 2.60,17.05 9.03,13.13 10.77,5.80 18.28,6.41" fill="none" stroke="var(--accent-text)" stroke-width="3.57" stroke-linejoin="miter"/><polygon class="seal-core" points="14,28 24,17 34,28 34,34 24,24 14,34" fill="var(--accent-text)"/></svg><span class="wordmark" style="font-size:20px" role="img" aria-label="Cipher">CIP<svg class="wm-glyph" viewBox="0 0 54 72" style="width:0.75em" aria-hidden="true"><rect x="0" y="0" width="10.5" height="72" fill="currentColor"/><rect x="43.5" y="0" width="10.5" height="72" fill="currentColor"/><polyline points="10.5,28 27,40 43.5,28" fill="none" stroke="var(--accent-text)" stroke-width="9" stroke-linejoin="miter"/></svg>ER</span></div>
+          </div>
+        </div>
+        <div class="cell span-7">
+          <p class="overline">Cipher Seal: states</p>
+          <div class="states"><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg><span>Verified</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Pending"><title>Pending</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--info)" stroke-width="2.55" stroke-linejoin="miter" stroke-dasharray="5 4"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--info)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--info)" opacity="0.45"/></svg><span>Pending</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Unverified"><title>Unverified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--muted)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--muted)" stroke-width="2.10"/></svg><span>Unverified</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Revoked"><title>Revoked</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--danger)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--danger)" stroke-width="2.10"/><polygon points="17,26 24,19 31,26 31,31 24,24 17,31" fill="none" stroke="var(--danger)" stroke-width="1.6"/><line x1="6" y1="42" x2="42" y2="6" stroke="var(--danger)" stroke-width="3" stroke-linecap="square"/></svg><span>Revoked</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Expired"><title>Expired</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--muted)" stroke-width="2.55" stroke-linejoin="miter" stroke-dasharray="2 5" stroke-linecap="round"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--muted)" stroke-width="2.10"/><polygon points="17,26 24,19 31,26 31,31 24,24 17,31" fill="none" stroke="var(--muted)" stroke-width="1.6"/></svg><span>Expired</span></div><div class="state"><svg class="seal " width="32" height="32" viewBox="0 0 48 48" role="img" aria-label="Disputed"><title>Disputed</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--warning)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--warning)" stroke-width="2.10"/><polygon points="17,26 24,19 31,26 31,31 24,24 17,31" fill="none" stroke="var(--warning)" stroke-width="1.6"/><polygon points="17,26 24,19 24,24 17,31" fill="var(--warning)"/></svg><span>Disputed</span></div></div>
+          <p class="overline" style="margin-top:24px">Sizes</p>
+          <div class="sizes"><div class="size"><svg class="seal " width="16" height="16" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 29.72,6.41 37.23,5.80 38.97,13.13 45.40,17.05 42.50,24.00 45.40,30.95 38.97,34.87 37.23,42.20 29.72,41.59 24.00,46.50 18.28,41.59 10.77,42.20 9.03,34.87 2.60,30.95 5.50,24.00 2.60,17.05 9.03,13.13 10.77,5.80 18.28,6.41" fill="none" stroke="var(--accent-text)" stroke-width="3.57" stroke-linejoin="miter"/><polygon class="seal-core" points="14,28 24,17 34,28 34,34 24,24 14,34" fill="var(--accent-text)"/></svg><span class="mono">16px</span></div><div class="size"><svg class="seal " width="24" height="24" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg><span class="mono">24px</span></div><div class="size"><svg class="seal " width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg><span class="mono">48px</span></div><div class="size"><svg class="seal " width="96" height="96" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg><span class="mono">96px</span></div></div>
+        </div>
+        <div class="cell span-6">
+          <p class="overline">Buttons</p>
+          
+    <div class="btn-row">
+      <button class="btn primary">Verify a plot</button>
+      <button class="btn primary is-hover">Hover</button>
+      <button class="btn primary is-focus">Focus</button>
+      <button class="btn primary" aria-busy="true"><svg class="spin" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="26 12"/></svg>Checking</button>
+      <button class="btn primary" disabled>Disabled</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn secondary">Download proof</button>
+      <button class="btn ghost">View history</button>
+      <button class="btn destructive">Revoke permission</button>
+      <button class="btn link">Technical proof</button>
+    </div>
+        </div>
+        <div class="cell span-6">
+          <p class="overline">Verified record card</p>
+          
+    <article class="card record" aria-labelledby="rec-Blight">
+      <header class="record-head">
+        <svg class="seal lockin" width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="Verified"><title>Verified</title><polygon points="24.00,1.50 27.61,5.86 32.61,3.21 34.28,8.62 39.91,8.09 39.38,13.72 44.79,15.39 42.14,20.39 46.50,24.00 42.14,27.61 44.79,32.61 39.38,34.28 39.91,39.91 34.28,39.38 32.61,44.79 27.61,42.14 24.00,46.50 20.39,42.14 15.39,44.79 13.72,39.38 8.09,39.91 8.62,34.28 3.21,32.61 5.86,27.61 1.50,24.00 5.86,20.39 3.21,15.39 8.62,13.72 8.09,8.09 13.72,8.62 15.39,3.21 20.39,5.86" fill="none" stroke="var(--accent-text)" stroke-width="2.55" stroke-linejoin="miter"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="var(--accent-text)" stroke-width="2.10"/><polygon class="seal-core" points="17,26 24,19 31,26 31,31 24,24 17,31" fill="var(--accent-text)"/></svg>
+        <div>
+          <p class="overline">Cipher Land record</p>
+          <h3 id="rec-Blight" class="record-title">Verified. Owned by Jean Mukamana since March 2019.</h3>
+        </div>
+      </header>
+      <dl class="fields">
+        <div><dt>Plot number (UPI)</dt><dd class="mono">1/02/05/03/3417</dd></div>
+        <div><dt>Location</dt><dd>Kimironko, Gasabo</dd></div>
+        <div><dt>Area</dt><dd class="num">612 m²</dd></div>
+        <div><dt>Last transfer</dt><dd class="num">14 Mar 2019 · RWF 18,500,000</dd></div>
+      </dl>
+      <details class="proof">
+        <summary><span>Technical proof</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></summary>
+        <dl class="fields mono-fields">
+          <div><dt>Record hash</dt><dd class="mono">0x7f3a…e19c21</dd></div>
+          <div><dt>Block</dt><dd class="mono">4,812,077</dd></div>
+        </dl>
+      </details>
+      <footer class="record-foot"><span class="muted">Checked 11 Dec 2026, 21:04 CAT</span><button class="btn link sm">Share link</button></footer>
+    </article>
+        </div>
+      </div>
+    </div>
+  </section>
+<div class="chrome"><footer class="pagefoot"><span>Mood page only. Wordmark details are sketches set in Instrument Sans; final letterforms get drawn in Step 2.</span><span class="mono">Direction B of 3</span></footer></div>
+</body>
+</html>

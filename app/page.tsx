@@ -28,7 +28,7 @@ export default function Overview() {
               accent, so a landowner in Musanze and an auditor in Kigali both know they are looking at a Cipher record.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-mono-s text-fg-tertiary">
-              <span>Version 0.3 · Foundations upgrade</span>
+              <span>Version 0.4 · Primitives</span>
               <span>Updated 13 Dec 2026</span>
             </div>
           </div>

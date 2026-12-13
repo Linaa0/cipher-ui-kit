@@ -1751,6 +1751,42 @@
     "description": "Exit duration as a share of the entry duration.",
     "ref": null
   },
+  "motion.delay.tooltip": {
+    "value": {
+      "value": 400,
+      "unit": "ms"
+    },
+    "type": null,
+    "description": "Hover time before a tooltip opens.",
+    "ref": null
+  },
+  "motion.delay.tooltip-skip": {
+    "value": {
+      "value": 300,
+      "unit": "ms"
+    },
+    "type": null,
+    "description": "Window in which the next tooltip opens instantly.",
+    "ref": null
+  },
+  "motion.delay.feedback": {
+    "value": {
+      "value": 1600,
+      "unit": "ms"
+    },
+    "type": null,
+    "description": "How long confirmation feedback (copied, saved) stays before reverting.",
+    "ref": null
+  },
+  "motion.delay.toast": {
+    "value": {
+      "value": 5000,
+      "unit": "ms"
+    },
+    "type": null,
+    "description": "How long a toast stays. Hovering or focusing the stack pauses it.",
+    "ref": null
+  },
   "size.icon-sm": {
     "value": {
       "value": 16,

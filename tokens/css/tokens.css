@@ -142,6 +142,10 @@
   --cx-stagger-max: 6;
   --cx-distance-sm: 4px;
   --cx-distance-md: 8px;
+  --cx-delay-tooltip: 400ms;
+  --cx-delay-tooltip-skip: 300ms;
+  --cx-delay-feedback: 1600ms;
+  --cx-delay-toast: 5000ms;
   --cx-exit-ratio: 0.7;
   --cx-material-glass-blur: 16px;
   --cx-material-glass-saturate: 1.4;

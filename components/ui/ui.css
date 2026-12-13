@@ -1,0 +1,130 @@
+/* Shared behaviour for components/ui. Values come from tokens only. */
+
+/* Press feedback: scale to the button token over the fast duration. Transform only. */
+.cx-press {
+  transition-property: background-color, border-color, color, box-shadow, transform;
+  transition-duration: var(--cx-duration-fast);
+  transition-timing-function: var(--cx-ease-standard);
+}
+.cx-press:active:not(:disabled):not([aria-disabled="true"]) { transform: scale(var(--cx-button-press-scale)); }
+
+/* Hit area: small controls still get a 44px target on touch screens, without changing their look. */
+.cx-hit { position: relative; }
+@media (pointer: coarse) {
+  .cx-hit::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    width: max(100%, var(--cx-size-tap-min));
+    height: max(100%, var(--cx-size-tap-min));
+    transform: translate(-50%, -50%);
+  }
+  [dir="rtl"] .cx-hit::after { transform: translate(50%, -50%); }
+}
+
+/* Inputs: one recipe for every text-like control. */
+.cx-input {
+  background: var(--cx-input-bg);
+  border: var(--cx-border-width-hairline) solid var(--cx-input-border);
+  border-radius: var(--cx-input-radius);
+  color: var(--cx-color-fg);
+  transition: border-color var(--cx-duration-instant) var(--cx-ease-standard), box-shadow var(--cx-duration-fast) var(--cx-ease-standard);
+}
+.cx-input:hover:not(:disabled):not([data-disabled]) { border-color: var(--cx-input-border-hover); }
+.cx-input:focus-within,
+.cx-input:focus-visible,
+.cx-input[data-state="open"] {
+  outline: none;
+  border-color: var(--cx-color-fg-secondary);
+  box-shadow: 0 0 0 var(--cx-focus-width) var(--cx-focus-ring);
+}
+.cx-input[aria-invalid="true"],
+.cx-input[data-invalid] { border-color: var(--cx-input-border-error); }
+.cx-input:disabled,
+.cx-input[data-disabled] { color: var(--cx-color-fg-disabled); cursor: not-allowed; }
+.cx-input::placeholder { color: var(--cx-color-fg-tertiary); }
+/* Inputs inside a wrapper draw the ring on the wrapper, not twice. */
+.cx-input > input:focus-visible,
+.cx-input > textarea:focus-visible { outline: none; }
+
+/* OTP: a caret that blinks only in the active cell, and a one-time accent ring when the code is accepted. */
+.cx-otp-caret { animation: cx-caret calc(var(--cx-duration-slow) * 3) steps(2, jump-none) infinite; }
+@keyframes cx-caret { 50% { opacity: 0; } }
+.cx-otp[data-state="success"] .cx-otp-cell { animation: cx-otp-ok var(--cx-duration-slow) var(--cx-ease-standard) 1; }
+@keyframes cx-otp-ok {
+  30% { box-shadow: 0 0 0 var(--cx-focus-width) var(--cx-color-accent-line); border-color: var(--cx-color-accent-line); }
+}
+
+/* Tooltips and menus: origin-aware pop from components/motion/motion.css, plus Radix origins. */
+.cx-tooltip { --cx-origin: var(--radix-tooltip-content-transform-origin); }
+.cx-popover { --cx-origin: var(--radix-popover-content-transform-origin); }
+.cx-menu { --cx-origin: var(--radix-dropdown-menu-content-transform-origin); }
+.cx-context-menu { --cx-origin: var(--radix-context-menu-content-transform-origin); }
+.cx-select { --cx-origin: var(--radix-select-content-transform-origin); }
+
+/* Overlays: backdrop fade, dialog scale, sheet slide. Exits at 70% of the entry, on the exit curve. */
+.cx-scrim[data-state="open"] { animation: cx-fade-in var(--cx-duration-base) var(--cx-ease-enter); }
+.cx-scrim[data-state="closed"] { animation: cx-fade-out calc(var(--cx-duration-base) * var(--cx-exit-ratio)) var(--cx-ease-exit) forwards; }
+.cx-dialog[data-state="open"] { animation: cx-dialog-in var(--cx-duration-base) var(--cx-ease-enter); }
+.cx-dialog[data-state="closed"] { animation: cx-dialog-out calc(var(--cx-duration-base) * var(--cx-exit-ratio)) var(--cx-ease-exit) forwards; }
+@keyframes cx-dialog-in { from { opacity: 0; transform: translate(-50%, calc(-50% + var(--cx-distance-md))) scale(0.98); } }
+@keyframes cx-dialog-out { to { opacity: 0; transform: translate(-50%, -50%) scale(0.98); } }
+.cx-sheet[data-state="open"] { animation: cx-sheet-in var(--cx-duration-slow) var(--cx-ease-enter); }
+.cx-sheet[data-state="closed"] { animation: cx-sheet-out calc(var(--cx-duration-slow) * var(--cx-exit-ratio)) var(--cx-ease-exit) forwards; }
+@keyframes cx-sheet-in { from { transform: translateX(var(--cx-sheet-from, 100%)); } }
+@keyframes cx-sheet-out { to { transform: translateX(var(--cx-sheet-from, 100%)); } }
+
+/* Accordion height uses Radix's measured height variable. */
+.cx-collapse { overflow: hidden; }
+.cx-collapse[data-state="open"] { animation: cx-collapse-open var(--cx-duration-base) var(--cx-ease-enter); }
+.cx-collapse[data-state="closed"] { animation: cx-collapse-close calc(var(--cx-duration-base) * var(--cx-exit-ratio)) var(--cx-ease-exit); }
+@keyframes cx-collapse-open { from { height: 0; opacity: 0; } to { height: var(--radix-collapsible-content-height, var(--radix-accordion-content-height)); opacity: 1; } }
+@keyframes cx-collapse-close { from { height: var(--radix-collapsible-content-height, var(--radix-accordion-content-height)); opacity: 1; } to { height: 0; opacity: 0; } }
+
+/* Progress: transform-driven fill. */
+.cx-progress-fill { transform-origin: left center; transition: transform var(--cx-duration-slow) var(--cx-ease-standard); }
+[dir="rtl"] .cx-progress-fill { transform-origin: right center; }
+.cx-progress-indeterminate { animation: cx-indeterminate calc(var(--cx-duration-slow) * 4) var(--cx-ease-standard) infinite; transform-origin: left center; }
+@keyframes cx-indeterminate {
+  0% { transform: translateX(-100%) scaleX(0.4); }
+  100% { transform: translateX(250%) scaleX(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-press:active:not(:disabled) { transform: none; }
+  .cx-dialog[data-state] { animation-name: cx-fade-in; }
+  .cx-dialog[data-state="closed"] { animation-name: cx-fade-out; }
+  .cx-dialog[data-state] { transform: translate(-50%, -50%); }
+  .cx-sheet[data-state="open"] { animation-name: cx-fade-in; }
+  .cx-sheet[data-state="closed"] { animation-name: cx-fade-out; }
+  .cx-collapse[data-state] { animation: none; }
+  .cx-otp-caret { animation: none; }
+  .cx-progress-indeterminate { animation: none; transform: none; opacity: 0.5; }
+}
+[data-motion="reduce"] .cx-press:active { transform: none; }
+[data-motion="reduce"] .cx-collapse[data-state] { animation: none; }
+[data-motion="reduce"] .cx-dialog[data-state="open"], [data-motion="reduce"] .cx-sheet[data-state="open"] { animation-name: cx-fade-in; }
+[data-motion="reduce"] .cx-otp-caret { animation: none; }
+
+/* Live indicator: the one thing besides loaders that may loop. Accent only. */
+.cx-live { animation: cx-live calc(var(--cx-duration-slow) * 5) var(--cx-ease-exit) infinite; }
+@keyframes cx-live { 0% { transform: scale(1); opacity: 0.6; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cx-live { animation: none; opacity: 0; } }
+[data-motion="reduce"] .cx-live { animation: none; opacity: 0; }
+
+/* Drawer (vaul): use Cipher's durations and curves instead of the library defaults. */
+[data-vaul-drawer].cx-drawer {
+  transition-duration: var(--cx-duration-slow);
+  transition-timing-function: var(--cx-ease-enter);
+  animation-duration: var(--cx-duration-slow);
+  animation-timing-function: var(--cx-ease-enter);
+}
+[data-vaul-drawer].cx-drawer[data-state="closed"] {
+  animation-duration: calc(var(--cx-duration-slow) * var(--cx-exit-ratio));
+  animation-timing-function: var(--cx-ease-exit);
+}
+[data-vaul-overlay].cx-drawer-scrim {
+  transition-duration: var(--cx-duration-slow);
+  animation-duration: var(--cx-duration-base);
+}

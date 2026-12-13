@@ -2,7 +2,7 @@
 // Start the app first (npm run build && npm start), then: npm run shots [-- --step=step-2] [--only=/foundations/seal]
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")));
 const BASE = args.base ?? "http://localhost:3000";
@@ -10,7 +10,8 @@ const STEP = args.step ?? "step-2";
 const ROUTES = args.only
   ? args.only.split(",")
   : ["/", "/foundations/color", "/foundations/typography", "/foundations/layout", "/foundations/shape", "/foundations/motion",
-     "/foundations/icons", "/foundations/seal", "/foundations/logo", "/foundations/pattern"];
+     "/foundations/icons", "/foundations/seal", "/foundations/logo", "/foundations/pattern", "/components",
+     ...[...readFileSync("components/docs/component-list.ts", "utf8").matchAll(/\["([^"]+)"/g)].map((m) => `/components/${m[1]}`)];
 const WIDTHS = (args.widths ?? "360,768,1440").split(",").map(Number);
 const THEMES = (args.themes ?? "dark,light").split(",");
 const DENSITIES = (args.densities ?? "comfortable,compact").split(",");

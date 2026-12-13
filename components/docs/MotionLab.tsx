@@ -17,7 +17,7 @@ import { NumberRoll } from "@/components/motion/NumberRoll";
 import { Reveal } from "@/components/motion/Reveal";
 import { useCipherMotion } from "@/components/motion/useCipherMotion";
 import { container, distance, duration, ease, enter, exit, fadeRise, spring, standard, staggerDelay } from "@/components/motion/presets";
-import { COMPONENT_NUMBERS } from "@/tokens/dist/motion";
+import { COMPONENT_NUMBERS, MOTION_TOKENS } from "@/tokens/dist/motion";
 
 export const btn =
   "inline-flex min-h-10 items-center gap-2 rounded-md border border-line bg-raised px-3 text-label transition-colors duration-instant ease-standard hover:bg-hover active:bg-pressed";
@@ -540,7 +540,7 @@ export function MicroDemo() {
       /* clipboard can be blocked; the feedback still explains what would have happened */
     }
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
+    window.setTimeout(() => setCopied(false), MOTION_TOKENS.delayMs.feedback);
   };
   return (
     <div>

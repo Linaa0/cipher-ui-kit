@@ -4,17 +4,19 @@ export interface SealLoaderProps {
   size?: number;
   /** Visible or screen-reader text announced while loading. */
   label?: string;
+  /** "muted" for loaders on a surface, "current" to inherit the text color (inside buttons). */
+  tone?: "muted" | "current";
   className?: string;
 }
 
 /** The seal as a loading indicator: rings light up from the outside in, then reset. */
-export function SealLoader({ size = 24, label = "Checking the record", className }: SealLoaderProps) {
+export function SealLoader({ size = 24, label = "Checking the record", tone = "muted", className }: SealLoaderProps) {
   const m = SEAL_MASTERS[opticalFor(size)];
   const c = m.box / 2;
   return (
     <span role="status" className={["inline-flex items-center", className].filter(Boolean).join(" ")}>
       <svg
-        className="cx-seal-loader text-fg-tertiary"
+        className={tone === "muted" ? "cx-seal-loader text-fg-tertiary" : "cx-seal-loader"}
         width={size}
         height={size}
         viewBox={`0 0 ${m.box} ${m.box}`}

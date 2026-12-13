@@ -58,12 +58,19 @@ export const MOTION_TOKENS = {
     "sm": 4,
     "md": 8
   },
-  "exitRatio": 0.7
+  "exitRatio": 0.7,
+  "delayMs": {
+    "tooltip": 400,
+    "tooltip-skip": 300,
+    "feedback": 1600,
+    "toast": 5000
+  }
 } as const;
 
 /** Component numbers that JavaScript APIs need as plain numbers (Radix offsets, Motion scales). */
 export const COMPONENT_NUMBERS = {
   "popoverOffset": 8,
   "pressScale": 0.98,
-  "cardLift": -1
+  "cardLift": -1,
+  "stackGap": 8
 } as const;

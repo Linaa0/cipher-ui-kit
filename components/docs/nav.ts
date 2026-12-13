@@ -1,3 +1,5 @@
+import { COMPONENT_LIST } from "./component-list";
+
 export interface NavItem {
   href: string;
   label: string;
@@ -33,9 +35,13 @@ export const NAV: NavGroup[] = [
   {
     title: "Library",
     items: [
-      { href: "/components", label: "Components", pending: "Step 3" },
+      { href: "/components", label: "All components" },
       { href: "/patterns", label: "Patterns", pending: "Step 4" },
       { href: "/screens", label: "Screens", pending: "Step 4" },
     ],
+  },
+  {
+    title: "Components",
+    items: COMPONENT_LIST.map(([slug, label]) => ({ href: `/components/${slug}`, label })),
   },
 ];

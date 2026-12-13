@@ -2,6 +2,29 @@
 
 All notable changes to the Cipher UI Kit. The kit follows [semantic versioning](https://semver.org): breaking token or component API changes bump the major version once the kit reaches 1.0.
 
+## 0.4.0 · 13 Dec 2026 · Primitives (Phase 2)
+
+### Added
+- **30 primitives in `components/ui`**, exported from `components/ui/index.ts`. No imports from the docs site, so the folder can move to `packages/ui` later.
+  - Actions: `Button` (primary, secondary, ghost, danger, verify; sm, md, lg; loading with the seal loader at a fixed width; `asChild`; `keyAction` diamond focus), `IconButton` (required label that doubles as its tooltip), `Kbd`.
+  - Inputs: `Field` (label, hint, animated error, required and optional), `Input`, `Textarea`, `Select`, `Combobox` (substring search on name and meta), `Checkbox`, `RadioGroup`, `Switch`, `OtpInput` (paste, SMS autofill, success flash on the accent ring).
+  - Navigation: `SegmentedControl` and `Tabs` with a sliding shared-layout indicator, `Breadcrumbs` (collapse on phones), `Pagination` (“Page 3 of 12” on phones), `Accordion`.
+  - Overlays: `Tooltip`, `Popover`, `Menu` (dropdown), `ContextMenu`, `Dialog`, `Sheet`, `Drawer` (drag to dismiss), `Toaster` and `toast` (with `toast.seal` for verification events).
+  - Display: `Badge`, `Tag`, `Avatar`, `AvatarStack`, `Skeleton`, `Progress`, `Divider`.
+- **Compound components** (`Tabs.List`, `Dialog.Content`, `Menu.Item` …), controlled and uncontrolled modes, `className` merging through `cn` (tailwind-merge taught the token class names).
+- **Strings provider** (`StringsProvider`, `useStrings`): every built-in string (close, loading, page 3 of 12 …) can be translated; components hold no hard-coded copy.
+- **Tokens:** `motion.delay.{tooltip, tooltip-skip, feedback, toast}`; `tokens/dist/tailwind-names.ts`; `COMPONENT_NUMBERS.stackGap`.
+- **Docs:** `/components` index of live previews and one page per component with status, preview, states, props, keyboard map, motion spec, rules and copyable code.
+- `scripts/interactions.mjs`: keyboard, overlay, OTP, drawer-drag and toast checks, with axe while overlays are open.
+- `SealLoader` gains `tone="current"` so it takes the button's text color.
+
+### Changed
+- The Library nav links to Components; a Components group lists every page.
+- Dropdown menus are non-modal by default (`modal` prop to opt in), so the page is not hidden from screen readers while it stays focusable.
+
+### Dependencies
+None new. `@radix-ui/react-tooltip` and `@radix-ui/react-toggle-group` are now used.
+
 ## 0.3.0 · 13 Dec 2026 · Foundations upgrade (Phase 1)
 
 ### Added

@@ -36,5 +36,11 @@
   "info.text": "info",
   "info.subtle": "info-subtle",
   "info.border": "info-line",
-  "focus.ring": "ring"
+  "focus.ring": "ring",
+  "surface.highlight": "highlight",
+  "surface.glass": "glass",
+  "surface.glass-solid": "glass-solid",
+  "surface.spotlight": "spotlight",
+  "surface.spotlight-verified": "spotlight-verified",
+  "surface.scrim": "scrim"
 }

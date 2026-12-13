@@ -36,7 +36,7 @@ export default function PatternPage() {
         <p className="mt-3 font-mono text-mono-s text-fg-tertiary">Shown at 50% strength so you can see the tiles. In use: 6%.</p>
       </Section>
 
-      <Section id="in-use" title="In use" intro="Two places only: hero sections and empty states. Always faded toward the text.">
+      <Section id="in-use" title="In use" intro="As a texture: hero sections and empty states only, always faded toward the text. As geometry, the same diamond also drives the lattice skeleton, chevron dividers, record fingerprints and the hero seal assembly.">
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="relative overflow-hidden rounded-lg border border-line bg-raised p-8">
             <Pattern variant="lattice" fade="left" />
@@ -56,7 +56,9 @@ export default function PatternPage() {
         </div>
         <Rules>
           <Rule kind="do">Use one pattern per screen at 4 to 8% strength, faded toward the content.</Rule>
-          <Rule kind="dont">Tile it behind forms, tables or body text, color it with the accent, or animate it.</Rule>
+          <Rule kind="do">Reuse the geometry where it carries meaning: the lattice skeleton while loading, the chevron as a section break, the record fingerprint, the hero seal assembling from the lattice (brand register).</Rule>
+          <Rule kind="dont">Tile the texture behind forms, tables or body text, or color it with the accent.</Rule>
+          <Rule kind="dont">Animate the texture itself. Only the skeleton sheen (a loader) and the one-off hero assembly move.</Rule>
           <Rule kind="dont">Add traditional colors or literal cow and hut motifs. Abstraction is the point.</Rule>
         </Rules>
       </Section>

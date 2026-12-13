@@ -124,12 +124,36 @@
   --cx-duration-fast: 140ms;
   --cx-duration-base: 220ms;
   --cx-duration-slow: 360ms;
+  --cx-duration-narrative: 700ms;
   --cx-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --cx-ease-lock: cubic-bezier(0.3, 0, 0, 1.35);
+  --cx-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --cx-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --cx-spring-snappy-stiffness: 520;
+  --cx-spring-snappy-damping: 42;
+  --cx-spring-snappy-mass: 1;
+  --cx-spring-smooth-stiffness: 320;
+  --cx-spring-smooth-damping: 34;
+  --cx-spring-smooth-mass: 1;
+  --cx-spring-gentle-stiffness: 170;
+  --cx-spring-gentle-damping: 26;
+  --cx-spring-gentle-mass: 1;
+  --cx-stagger-list: 30ms;
+  --cx-stagger-max: 6;
+  --cx-distance-sm: 4px;
+  --cx-distance-md: 8px;
+  --cx-exit-ratio: 0.7;
+  --cx-material-glass-blur: 16px;
+  --cx-material-glass-saturate: 1.4;
+  --cx-material-grain-opacity: 0.025;
+  --cx-material-spotlight-size: 320px;
+  --cx-focus-width: 2px;
+  --cx-focus-offset: 2px;
+  --cx-focus-tick: 6px;
   --cx-elevation-0: none;
   --cx-elevation-1: none;
-  --cx-elevation-2: 0px 4px 12px -2px #0000001F;
-  --cx-elevation-3: 0px 16px 40px -8px #00000033;
+  --cx-elevation-2: 0px 1px 2px 0px #0000000F, 0px 4px 8px -2px #0000001A, 0px 12px 24px -6px #0000001F;
+  --cx-elevation-3: 0px 1px 2px 0px #00000014, 0px 8px 16px -4px #0000001F, 0px 24px 56px -12px #00000038;
   --cx-type-display-xl-family: var(--cx-font-sans);
   --cx-type-display-xl-size: 72px;
   --cx-type-display-xl-line-height: 1.0556;
@@ -242,6 +266,17 @@
   --cx-color-info-subtle: var(--cx-lake-950);
   --cx-color-info-line: var(--cx-lake-600);
   --cx-color-ring: var(--cx-neutral-25);
+  --cx-color-highlight: #F9F5F012;
+  --cx-color-glass: #181511B8;
+  --cx-color-glass-solid: var(--cx-neutral-950);
+  --cx-color-spotlight: #F9F5F01F;
+  --cx-color-spotlight-verified: #4FBB9747;
+  --cx-color-scrim: #0F0C09A8;
+  --cx-product-tint: var(--cx-color-fg-tertiary);
+  --cx-chart-1: var(--cx-lake-400);
+  --cx-chart-2: var(--cx-leaf-400);
+  --cx-chart-3: var(--cx-amber-400);
+  --cx-chart-4: var(--cx-neutral-400);
 }
 
 [data-theme="light"] {
@@ -284,6 +319,17 @@
   --cx-color-info-subtle: var(--cx-lake-50);
   --cx-color-info-line: var(--cx-lake-500);
   --cx-color-ring: var(--cx-neutral-975);
+  --cx-color-highlight: #FFFFFFB3;
+  --cx-color-glass: #F9F5F0C2;
+  --cx-color-glass-solid: var(--cx-neutral-0);
+  --cx-color-spotlight: #13100D24;
+  --cx-color-spotlight-verified: #00684C38;
+  --cx-color-scrim: #13100D4D;
+  --cx-product-tint: var(--cx-color-fg-tertiary);
+  --cx-chart-1: var(--cx-lake-600);
+  --cx-chart-2: var(--cx-leaf-600);
+  --cx-chart-3: var(--cx-amber-600);
+  --cx-chart-4: var(--cx-neutral-600);
 }
 
 /* Regulators and banks print. Print always uses the light theme. */
@@ -328,6 +374,17 @@
     --cx-color-info-subtle: var(--cx-lake-50);
     --cx-color-info-line: var(--cx-lake-500);
     --cx-color-ring: var(--cx-neutral-975);
+    --cx-color-highlight: #FFFFFFB3;
+    --cx-color-glass: #F9F5F0C2;
+    --cx-color-glass-solid: var(--cx-neutral-0);
+    --cx-color-spotlight: #13100D24;
+    --cx-color-spotlight-verified: #00684C38;
+    --cx-color-scrim: #13100D4D;
+    --cx-product-tint: var(--cx-color-fg-tertiary);
+    --cx-chart-1: var(--cx-lake-600);
+    --cx-chart-2: var(--cx-leaf-600);
+    --cx-chart-3: var(--cx-amber-600);
+    --cx-chart-4: var(--cx-neutral-600);
   }
 }
 
@@ -343,4 +400,98 @@
   --cx-density-row: 36px;
   --cx-density-gap: 8px;
   --cx-density-pad: 12px;
+}
+
+/* Component tier. Declared on every themed element so references follow a nested data-theme. */
+:root, [data-theme] {
+  --cx-button-primary-bg: var(--cx-color-accent);
+  --cx-button-primary-bg-hover: var(--cx-color-accent-hover);
+  --cx-button-primary-bg-active: var(--cx-color-accent-active);
+  --cx-button-primary-fg: var(--cx-color-on-accent);
+  --cx-button-secondary-bg: var(--cx-color-raised);
+  --cx-button-secondary-bg-hover: var(--cx-color-hover);
+  --cx-button-secondary-bg-active: var(--cx-color-pressed);
+  --cx-button-secondary-fg: var(--cx-color-fg);
+  --cx-button-secondary-border: var(--cx-color-line);
+  --cx-button-ghost-bg: transparent;
+  --cx-button-ghost-bg-hover: var(--cx-color-hover);
+  --cx-button-ghost-bg-active: var(--cx-color-pressed);
+  --cx-button-ghost-fg: var(--cx-color-fg);
+  --cx-button-danger-bg: var(--cx-color-danger-fill);
+  --cx-button-danger-fg: var(--cx-color-on-danger);
+  --cx-button-verify-bg: var(--cx-color-accent-subtle);
+  --cx-button-verify-fg: var(--cx-color-accent-fg);
+  --cx-button-verify-border: var(--cx-color-accent-line);
+  --cx-button-radius: var(--cx-radius-md);
+  --cx-button-press-scale: 0.98;
+  --cx-input-bg: var(--cx-color-inset);
+  --cx-input-border: var(--cx-color-line);
+  --cx-input-border-hover: var(--cx-color-line-strong);
+  --cx-input-border-error: var(--cx-color-danger-line);
+  --cx-input-radius: var(--cx-radius-md);
+  --cx-card-bg: var(--cx-color-raised);
+  --cx-card-border: var(--cx-color-line);
+  --cx-card-radius: var(--cx-radius-lg);
+  --cx-card-highlight: var(--cx-color-highlight);
+  --cx-card-lift: -1px;
+  --cx-popover-bg: var(--cx-color-overlay);
+  --cx-popover-border: var(--cx-color-line);
+  --cx-popover-radius: var(--cx-radius-lg);
+  --cx-popover-shadow: var(--cx-elevation-2);
+  --cx-popover-offset: 8px;
+  --cx-dialog-bg: var(--cx-color-modal);
+  --cx-dialog-border: var(--cx-color-line);
+  --cx-dialog-radius: var(--cx-radius-xl);
+  --cx-dialog-shadow: var(--cx-elevation-3);
+  --cx-dialog-scrim: var(--cx-color-scrim);
+  --cx-glass-bg: var(--cx-color-glass);
+  --cx-glass-bg-solid: var(--cx-color-glass-solid);
+  --cx-glass-border: var(--cx-color-line-subtle);
+  --cx-skeleton-bg: var(--cx-color-inset);
+  --cx-skeleton-sheen: var(--cx-color-highlight);
+  --cx-focus-ring: var(--cx-color-ring);
+}
+
+/* Product theming: data-product="land|capital|permit" shifts illustration tint and chart series only. */
+[data-product="land"] {
+  --cx-product-tint: var(--cx-leaf-300);
+  --cx-chart-1: var(--cx-leaf-400);
+  --cx-chart-2: var(--cx-amber-400);
+  --cx-chart-3: var(--cx-lake-400);
+  --cx-chart-4: var(--cx-neutral-400);
+}
+[data-theme="light"] [data-product="land"], [data-theme="light"][data-product="land"] {
+  --cx-product-tint: var(--cx-leaf-700);
+  --cx-chart-1: var(--cx-leaf-600);
+  --cx-chart-2: var(--cx-amber-600);
+  --cx-chart-3: var(--cx-lake-600);
+  --cx-chart-4: var(--cx-neutral-600);
+}
+[data-product="capital"] {
+  --cx-product-tint: var(--cx-lake-300);
+  --cx-chart-1: var(--cx-lake-400);
+  --cx-chart-2: var(--cx-leaf-400);
+  --cx-chart-3: var(--cx-amber-400);
+  --cx-chart-4: var(--cx-neutral-400);
+}
+[data-theme="light"] [data-product="capital"], [data-theme="light"][data-product="capital"] {
+  --cx-product-tint: var(--cx-lake-700);
+  --cx-chart-1: var(--cx-lake-600);
+  --cx-chart-2: var(--cx-leaf-600);
+  --cx-chart-3: var(--cx-amber-600);
+  --cx-chart-4: var(--cx-neutral-600);
+}
+[data-product="permit"] {
+  --cx-product-tint: var(--cx-amber-300);
+  --cx-chart-1: var(--cx-amber-400);
+  --cx-chart-2: var(--cx-lake-400);
+  --cx-chart-3: var(--cx-leaf-400);
+  --cx-chart-4: var(--cx-neutral-400);
+}
+[data-theme="light"] [data-product="permit"], [data-theme="light"][data-product="permit"] {
+  --cx-product-tint: var(--cx-amber-700);
+  --cx-chart-1: var(--cx-amber-600);
+  --cx-chart-2: var(--cx-lake-600);
+  --cx-chart-3: var(--cx-leaf-600);
+  --cx-chart-4: var(--cx-neutral-600);
 }

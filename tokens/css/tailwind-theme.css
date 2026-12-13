@@ -41,6 +41,17 @@
   --color-info-subtle: var(--cx-color-info-subtle);
   --color-info-line: var(--cx-color-info-line);
   --color-ring: var(--cx-color-ring);
+  --color-highlight: var(--cx-color-highlight);
+  --color-glass: var(--cx-color-glass);
+  --color-glass-solid: var(--cx-color-glass-solid);
+  --color-spotlight: var(--cx-color-spotlight);
+  --color-spotlight-verified: var(--cx-color-spotlight-verified);
+  --color-scrim: var(--cx-color-scrim);
+  --color-product-tint: var(--cx-product-tint);
+  --color-chart-1: var(--cx-chart-1);
+  --color-chart-2: var(--cx-chart-2);
+  --color-chart-3: var(--cx-chart-3);
+  --color-chart-4: var(--cx-chart-4);
   --spacing: 4px;
   --radius-*: initial;
   --radius-none: var(--cx-radius-none);
@@ -115,6 +126,8 @@
   --ease-*: initial;
   --ease-standard: var(--cx-ease-standard);
   --ease-lock: var(--cx-ease-lock);
+  --ease-enter: var(--cx-ease-enter);
+  --ease-exit: var(--cx-ease-exit);
   --breakpoint-*: initial;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;

@@ -1,0 +1,144 @@
+/* Cipher surfaces and materials. Every value comes from a token (tokens/tokens.json). */
+
+/* ---------------------------------------------------------------- surface model
+   base -> raised -> overlay -> modal. Each step up: one surface step, a hairline border,
+   a 1px inner highlight on the top edge, and (from overlay up) layered soft shadows. */
+.cx-surface-raised {
+  background: var(--cx-card-bg);
+  border: var(--cx-border-width-hairline) solid var(--cx-card-border);
+  box-shadow: inset 0 1px 0 0 var(--cx-color-highlight);
+}
+.cx-surface-overlay {
+  background: var(--cx-popover-bg);
+  border: var(--cx-border-width-hairline) solid var(--cx-popover-border);
+  box-shadow: inset 0 1px 0 0 var(--cx-color-highlight), var(--cx-popover-shadow);
+}
+.cx-surface-modal {
+  background: var(--cx-dialog-bg);
+  border: var(--cx-border-width-hairline) solid var(--cx-dialog-border);
+  box-shadow: inset 0 1px 0 0 var(--cx-color-highlight), var(--cx-dialog-shadow);
+}
+
+/* ---------------------------------------------------------------- glass
+   Floating chrome only: command bar, toolbars, mobile tab bar. Solid when the browser cannot blur,
+   or when the person asks for less transparency. */
+.cx-glass {
+  background: var(--cx-glass-bg-solid);
+  border: var(--cx-border-width-hairline) solid var(--cx-glass-border);
+  box-shadow: inset 0 1px 0 0 var(--cx-color-highlight), var(--cx-popover-shadow);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cx-glass {
+    background: var(--cx-glass-bg);
+    -webkit-backdrop-filter: blur(var(--cx-material-glass-blur)) saturate(var(--cx-material-glass-saturate));
+    backdrop-filter: blur(var(--cx-material-glass-blur)) saturate(var(--cx-material-glass-saturate));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cx-glass {
+    background: var(--cx-glass-bg-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+[data-transparency="reduce"] .cx-glass,
+.cx-glass[data-transparency="reduce"] {
+  background: var(--cx-glass-bg-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------------------------------------------------------------- light as a material */
+/* Very soft radial wash for large brand surfaces. Neutral, or malachite on verified content only. */
+.cx-wash {
+  background-image: radial-gradient(ellipse 80% 60% at 70% 0%, var(--cx-color-spotlight), transparent 70%);
+}
+.cx-wash[data-verified] {
+  background-image: radial-gradient(ellipse 80% 60% at 70% 0%, var(--cx-color-spotlight-verified), transparent 70%);
+}
+
+/* Grain at 2.5%, large brand surfaces only. Static, so it costs one paint. */
+.cx-grain { position: relative; isolation: isolate; }
+.cx-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--cx-material-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------- signature geometry */
+
+/* Diamond focus ticks for key actions: four Imigongo diamonds converge on the focus ring's corners. */
+.cx-focus-diamond { position: relative; }
+.cx-focus-diamond::after {
+  --cx-tick-inset: calc(-1 * (var(--cx-focus-offset) + var(--cx-focus-width) / 2 + var(--cx-focus-tick) / 2));
+  content: "";
+  position: absolute;
+  inset: var(--cx-tick-inset);
+  pointer-events: none;
+  background: var(--cx-focus-ring);
+  -webkit-mask: var(--cx-diamond-svg) no-repeat, var(--cx-diamond-svg) no-repeat, var(--cx-diamond-svg) no-repeat, var(--cx-diamond-svg) no-repeat;
+  mask: var(--cx-diamond-svg) no-repeat, var(--cx-diamond-svg) no-repeat, var(--cx-diamond-svg) no-repeat, var(--cx-diamond-svg) no-repeat;
+  -webkit-mask-size: var(--cx-focus-tick) var(--cx-focus-tick);
+  mask-size: var(--cx-focus-tick) var(--cx-focus-tick);
+  -webkit-mask-position: 0 0, 100% 0, 0 100%, 100% 100%;
+  mask-position: 0 0, 100% 0, 0 100%, 100% 100%;
+  opacity: 0;
+  transform: scale(1.12);
+  transition:
+    opacity var(--cx-duration-fast) var(--cx-ease-enter),
+    transform var(--cx-duration-fast) var(--cx-ease-enter);
+}
+.cx-focus-diamond:focus-visible::after { opacity: 1; transform: none; }
+:root { --cx-diamond-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 0L8 4L4 8L0 4Z'/%3E%3C/svg%3E"); }
+
+/* Lattice skeleton: the Imigongo lattice sits faintly in the placeholder while a soft sheen sweeps
+   across it. Transform only. Loops, because it is a loader. */
+.cx-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--cx-skeleton-bg);
+  border-radius: var(--cx-radius-sm);
+}
+.cx-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cx-color-line);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23000'%3E%3Cpath d='M8 1L15 8L8 15L1 8Z'/%3E%3C/svg%3E") repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23000'%3E%3Cpath d='M8 1L15 8L8 15L1 8Z'/%3E%3C/svg%3E") repeat;
+  -webkit-mask-size: var(--cx-space-4) var(--cx-space-4);
+  mask-size: var(--cx-space-4) var(--cx-space-4);
+  opacity: 0.6;
+}
+.cx-skeleton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, var(--cx-skeleton-sheen), transparent);
+  transform: translateX(-100%);
+  animation: cx-sheen calc(var(--cx-duration-slow) * 4) var(--cx-ease-standard) infinite;
+}
+@keyframes cx-sheen { to { transform: translateX(100%); } }
+
+/* Chevron divider: the Imigongo zigzag band as a section break. */
+.cx-divider-chevron {
+  height: var(--cx-space-2);
+  background: var(--cx-color-line-strong);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' fill='none' stroke='%23000' stroke-width='1.25'%3E%3Cpath d='M0 7L8 1L16 7'/%3E%3C/svg%3E") repeat-x center;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' fill='none' stroke='%23000' stroke-width='1.25'%3E%3Cpath d='M0 7L8 1L16 7'/%3E%3C/svg%3E") repeat-x center;
+  -webkit-mask-size: var(--cx-space-4) var(--cx-space-2);
+  mask-size: var(--cx-space-4) var(--cx-space-2);
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-skeleton::before { animation: none; opacity: 0; }
+  .cx-focus-diamond::after { transform: none; }
+}
+[data-motion="reduce"] .cx-skeleton::before { animation: none; opacity: 0; }
+[data-motion="reduce"] .cx-focus-diamond::after { transform: none; }

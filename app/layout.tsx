@@ -1,7 +1,9 @@
+import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Shell } from "@/components/docs/Shell";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -32,7 +34,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: prefs }} />
       </head>
       <body>
-        <Shell>{children}</Shell>
+        <MotionProvider>
+          <Shell>
+            <ViewTransition>{children}</ViewTransition>
+          </Shell>
+        </MotionProvider>
       </body>
     </html>
   );

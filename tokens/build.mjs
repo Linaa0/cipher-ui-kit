@@ -41,6 +41,14 @@ root.push(`--cx-font-sans: var(--font-geist-sans), ${fam(src.font.family.sans.$v
 root.push(`--cx-font-mono: var(--font-geist-mono), ${fam(src.font.family.mono.$value)};`);
 walk(src.motion.duration, (p, t) => root.push(`--cx-duration-${kebab(p)}: ${dim(t.$value)};`));
 walk(src.motion.easing, (p, t) => root.push(`--cx-ease-${kebab(p)}: cubic-bezier(${t.$value.join(", ")});`));
+walk(src.motion.spring, (p, t) => {
+  for (const [k, v] of Object.entries(t.$value)) root.push(`--cx-spring-${kebab(p)}-${k}: ${v};`);
+});
+walk(src.motion.stagger, (p, t) => root.push(`--cx-stagger-${kebab(p)}: ${dim(t.$value)};`));
+walk(src.motion.distance, (p, t) => root.push(`--cx-distance-${kebab(p)}: ${dim(t.$value)};`));
+root.push(`--cx-exit-ratio: ${src.motion["exit-ratio"].$value};`);
+walk(src.material, (p, t) => root.push(`--cx-material-${kebab(p)}: ${dim(t.$value)};`));
+walk(src.focus, (p, t) => root.push(`--cx-focus-${kebab(p)}: ${dim(t.$value)};`));
 const shadow = (list) =>
   list.length
     ? list.map((s) => `${dim(s.offsetX)} ${dim(s.offsetY)} ${dim(s.blur)} ${dim(s.spread)} ${s.color}`).join(", ")
@@ -76,20 +84,71 @@ const NAMES = {
   "danger.text": "danger", "danger.fill": "danger-fill", "danger.on": "on-danger", "danger.subtle": "danger-subtle", "danger.border": "danger-line",
   "info.text": "info", "info.subtle": "info-subtle", "info.border": "info-line",
   "focus.ring": "ring",
+  "surface.highlight": "highlight", "surface.glass": "glass", "surface.glass-solid": "glass-solid",
+  "surface.spotlight": "spotlight", "surface.spotlight-verified": "spotlight-verified", "surface.scrim": "scrim",
 };
+const isRef = (v) => typeof v === "string" && /^\{.+\}$/.test(v);
 const themeBlock = (theme) => {
   const lines = [];
   walk(src.color[theme], (p, t) => {
     const key = p.join(".");
     const name = NAMES[key];
     if (!name) throw new Error(`No public name for color.${theme}.${key}`);
+    if (!isRef(t.$value)) return lines.push(`--cx-color-${name}: ${t.$value};`);
     const ref = t.$value.slice(1, -1).split(".").slice(2).join("-");
     lines.push(`--cx-color-${name}: var(--cx-${ref});`);
   });
   return lines;
 };
-const dark = themeBlock("dark");
-const light = themeBlock("light");
+
+// ---------------------------------------------------------------- product theming
+// Each product names primitive ramps; the step comes from the theme. Never touches accent or seal colors.
+const PRODUCTS = Object.keys(src.product).filter((k) => !k.startsWith("$") && k !== "steps");
+const productVars = (product, theme) => {
+  const p = src.product[product];
+  const s = src.product.steps[theme];
+  const series = p.series.$value.split(" ");
+  return [
+    `--cx-product-tint: var(--cx-${p.tint.$value}-${s.tint.$value});`,
+    ...series.map((ramp, i) => `--cx-chart-${i + 1}: var(--cx-${ramp}-${s.series.$value});`),
+  ];
+};
+const defaultProduct = (theme) => {
+  const s = src.product.steps[theme];
+  return [
+    `--cx-product-tint: var(--cx-color-fg-tertiary);`,
+    ...["lake", "leaf", "amber", "neutral"].map((ramp, i) => `--cx-chart-${i + 1}: var(--cx-${ramp}-${s.series.$value});`),
+  ];
+};
+const dark = [...themeBlock("dark"), ...defaultProduct("dark")];
+const light = [...themeBlock("light"), ...defaultProduct("light")];
+const productCss = PRODUCTS.map(
+  (p) => `[data-product="${p}"] {
+${productVars(p, "dark").map((l) => `  ${l}`).join("\n")}
+}
+[data-theme="light"] [data-product="${p}"], [data-theme="light"][data-product="${p}"] {
+${productVars(p, "light").map((l) => `  ${l}`).join("\n")}
+}`,
+).join("\n");
+
+// ---------------------------------------------------------------- component tier
+// {color.semantic.a.b} is the semantic color a.b in whatever theme is active.
+const refVar = (ref) => {
+  const path = ref.slice(1, -1).split(".");
+  if (path[0] === "color" && path[1] === "semantic") {
+    const name = NAMES[path.slice(2).join(".")];
+    if (!name) throw new Error(`Unknown semantic color ${ref}`);
+    return `var(--cx-color-${name})`;
+  }
+  if (path[0] === "elevation") return `var(--cx-elevation-${path[1]})`;
+  return `var(--cx-${kebab(path)})`;
+};
+const component = [];
+walk(src.component, (p, t) => {
+  const v = isRef(t.$value) ? refVar(t.$value) : dim(t.$value);
+  component.push(`--cx-${kebab(p)}: ${v};`);
+});
+
 
 // ---------------------------------------------------------------- density
 const dens = (d) => Object.entries(src.density[d]).filter(([k]) => !k.startsWith("$")).map(([k, t]) => `--cx-density-${k}: ${dim(t.$value)};`);
@@ -125,12 +184,22 @@ ${ind(dens("comfortable"))}
 [data-density="compact"] {
 ${ind(dens("compact"))}
 }
+
+/* Component tier. Declared on every themed element so references follow a nested data-theme. */
+:root, [data-theme] {
+${ind(component)}
+}
+
+/* Product theming: data-product="land|capital|permit" shifts illustration tint and chart series only. */
+${productCss}
 `;
 
 // ---------------------------------------------------------------- tailwind v4 theme
 const tw = [];
 tw.push("--color-*: initial;", "--color-transparent: transparent;", "--color-current: currentColor;");
 for (const name of Object.values(NAMES)) tw.push(`--color-${name}: var(--cx-color-${name});`);
+tw.push("--color-product-tint: var(--cx-product-tint);");
+for (let i = 1; i <= 4; i++) tw.push(`--color-chart-${i}: var(--cx-chart-${i});`);
 tw.push("--spacing: 4px;");
 tw.push("--radius-*: initial;");
 walk(src.radius, (p) => tw.push(`--radius-${kebab(p)}: var(--cx-radius-${kebab(p)});`));
@@ -161,7 +230,9 @@ const resolved = {};
 walk(src, (p, t) => {
   if (p[0] === "$description") return;
   let v = t.$value;
-  if (typeof v === "string") v = resolve(v);
+  // Component tokens point at the current theme; resolved.json reports the dark value.
+  if (typeof v === "string" && v.startsWith("{color.semantic.")) v = resolve(v.replace("{color.semantic.", "{color.dark."));
+  else if (typeof v === "string") v = resolve(v);
   resolved[p.join(".")] = { value: v, type: t.$type ?? null, description: t.$description ?? null, ref: typeof t.$value === "string" && t.$value.startsWith("{") ? t.$value : null };
 });
 // type tokens are composites; inherit $type from group
@@ -171,4 +242,29 @@ writeFileSync(join(here, "css", "tokens.css"), css);
 writeFileSync(join(here, "css", "tailwind-theme.css"), twcss);
 writeFileSync(join(here, "dist", "resolved.json"), JSON.stringify(resolved, null, 2));
 writeFileSync(join(here, "dist", "names.json"), JSON.stringify(NAMES, null, 2));
+
+// ---------------------------------------------------------------- motion tokens for TypeScript (Motion for React)
+const sec = (d) => d.value / 1000;
+const mo = src.motion;
+const motionTs = {
+  duration: Object.fromEntries(Object.entries(mo.duration).filter(([k]) => !k.startsWith("$")).map(([k, t]) => [k, sec(t.$value)])),
+  ease: Object.fromEntries(Object.entries(mo.easing).filter(([k]) => !k.startsWith("$")).map(([k, t]) => [k, t.$value])),
+  spring: Object.fromEntries(Object.entries(mo.spring).filter(([k]) => !k.startsWith("$")).map(([k, t]) => [k, t.$value])),
+  stagger: { list: sec(mo.stagger.list.$value), max: mo.stagger.max.$value },
+  distance: Object.fromEntries(Object.entries(mo.distance).filter(([k]) => !k.startsWith("$")).map(([k, t]) => [k, t.$value.value])),
+  exitRatio: mo["exit-ratio"].$value,
+};
+writeFileSync(
+  join(here, "dist", "motion.ts"),
+  `// Generated by tokens/build.mjs from tokens/tokens.json. Do not edit by hand. Durations in seconds, distances in px.
+export const MOTION_TOKENS = ${JSON.stringify(motionTs, null, 2)} as const;
+
+/** Component numbers that JavaScript APIs need as plain numbers (Radix offsets, Motion scales). */
+export const COMPONENT_NUMBERS = ${JSON.stringify({
+  popoverOffset: src.component.popover.offset.$value.value,
+  pressScale: src.component.button["press-scale"].$value,
+  cardLift: src.component.card.lift.$value.value,
+}, null, 2)} as const;
+`,
+);
 console.log(`tokens: ${Object.keys(resolved).length} resolved, css + tailwind theme written`);

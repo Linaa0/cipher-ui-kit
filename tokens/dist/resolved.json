@@ -659,6 +659,42 @@
     "description": "Focus ring. Always the primary text color, never the accent.",
     "ref": "{color.primitive.neutral.25}"
   },
+  "color.dark.surface.highlight": {
+    "value": "#F9F5F012",
+    "type": null,
+    "description": "1px top inner highlight on raised and floating surfaces. 7% of neutral 0.",
+    "ref": null
+  },
+  "color.dark.surface.glass": {
+    "value": "#181511B8",
+    "type": null,
+    "description": "Floating chrome (command bar, toolbars, mobile tab bar), behind a backdrop blur. Neutral 950 at 72%.",
+    "ref": null
+  },
+  "color.dark.surface.glass-solid": {
+    "value": "#181511",
+    "type": null,
+    "description": "Glass fallback without backdrop-filter or with prefers-reduced-transparency.",
+    "ref": "{color.primitive.neutral.950}"
+  },
+  "color.dark.surface.spotlight": {
+    "value": "#F9F5F01F",
+    "type": null,
+    "description": "Pointer-tracked border light on interactive cards.",
+    "ref": null
+  },
+  "color.dark.surface.spotlight-verified": {
+    "value": "#4FBB9747",
+    "type": null,
+    "description": "Spotlight on verified content only. Malachite 300 at 28%.",
+    "ref": null
+  },
+  "color.dark.surface.scrim": {
+    "value": "#0F0C09A8",
+    "type": null,
+    "description": "Backdrop behind dialogs and sheets.",
+    "ref": null
+  },
   "color.light.bg.base": {
     "value": "#F4EFEA",
     "type": null,
@@ -886,6 +922,42 @@
     "type": null,
     "description": null,
     "ref": "{color.primitive.neutral.975}"
+  },
+  "color.light.surface.highlight": {
+    "value": "#FFFFFFB3",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.light.surface.glass": {
+    "value": "#F9F5F0C2",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.light.surface.glass-solid": {
+    "value": "#F9F5F0",
+    "type": null,
+    "description": null,
+    "ref": "{color.primitive.neutral.0}"
+  },
+  "color.light.surface.spotlight": {
+    "value": "#13100D24",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.light.surface.spotlight-verified": {
+    "value": "#00684C38",
+    "type": null,
+    "description": null,
+    "ref": null
+  },
+  "color.light.surface.scrim": {
+    "value": "#13100D4D",
+    "type": null,
+    "description": null,
+    "ref": null
   },
   "font.family.sans": {
     "value": [
@@ -1396,7 +1468,26 @@
   "elevation.2": {
     "value": [
       {
-        "color": "#0000001F",
+        "color": "#0000000F",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      {
+        "color": "#0000001A",
         "offsetX": {
           "value": 0,
           "unit": "px"
@@ -1406,43 +1497,100 @@
           "unit": "px"
         },
         "blur": {
-          "value": 12,
+          "value": 8,
           "unit": "px"
         },
         "spread": {
           "value": -2,
           "unit": "px"
         }
-      }
-    ],
-    "type": null,
-    "description": "Overlay. Menus and popovers.",
-    "ref": null
-  },
-  "elevation.3": {
-    "value": [
+      },
       {
-        "color": "#00000033",
+        "color": "#0000001F",
         "offsetX": {
           "value": 0,
           "unit": "px"
         },
         "offsetY": {
-          "value": 16,
+          "value": 12,
           "unit": "px"
         },
         "blur": {
-          "value": 40,
+          "value": 24,
           "unit": "px"
         },
         "spread": {
-          "value": -8,
+          "value": -6,
           "unit": "px"
         }
       }
     ],
     "type": null,
-    "description": "Modal. Dialogs and sheets.",
+    "description": "Overlay. Menus and popovers. Three soft layers: contact, near, ambient.",
+    "ref": null
+  },
+  "elevation.3": {
+    "value": [
+      {
+        "color": "#00000014",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      {
+        "color": "#0000001F",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 16,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -4,
+          "unit": "px"
+        }
+      },
+      {
+        "color": "#00000038",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 24,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 56,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -12,
+          "unit": "px"
+        }
+      }
+    ],
+    "type": null,
+    "description": "Modal. Dialogs and sheets. Three soft layers: contact, near, ambient.",
     "ref": null
   },
   "motion.duration.instant": {
@@ -1481,6 +1629,15 @@
     "description": null,
     "ref": null
   },
+  "motion.duration.narrative": {
+    "value": {
+      "value": 700,
+      "unit": "ms"
+    },
+    "type": null,
+    "description": "Brand register only: marketing pages, onboarding and the moment of verification.",
+    "ref": null
+  },
   "motion.easing.standard": {
     "value": [
       0.2,
@@ -1501,6 +1658,97 @@
     ],
     "type": null,
     "description": "The seal locking into Verified. Slight overshoot. Nowhere else.",
+    "ref": null
+  },
+  "motion.easing.enter": {
+    "value": [
+      0,
+      0,
+      0.2,
+      1
+    ],
+    "type": null,
+    "description": "Decelerate. Things arriving on screen.",
+    "ref": null
+  },
+  "motion.easing.exit": {
+    "value": [
+      0.4,
+      0,
+      1,
+      1
+    ],
+    "type": null,
+    "description": "Accelerate. Things leaving. Exits run at 70% of the entry duration.",
+    "ref": null
+  },
+  "motion.spring.snappy": {
+    "value": {
+      "stiffness": 520,
+      "damping": 42,
+      "mass": 1
+    },
+    "type": null,
+    "description": "Toggles, switch thumbs, tab indicators.",
+    "ref": null
+  },
+  "motion.spring.smooth": {
+    "value": {
+      "stiffness": 320,
+      "damping": 34,
+      "mass": 1
+    },
+    "type": null,
+    "description": "Layout changes, cards expanding, sheets settling.",
+    "ref": null
+  },
+  "motion.spring.gentle": {
+    "value": {
+      "stiffness": 170,
+      "damping": 26,
+      "mass": 1
+    },
+    "type": null,
+    "description": "Large surfaces and brand-register moves.",
+    "ref": null
+  },
+  "motion.stagger.list": {
+    "value": {
+      "value": 30,
+      "unit": "ms"
+    },
+    "type": "duration",
+    "description": "Delay between list children.",
+    "ref": null
+  },
+  "motion.stagger.max": {
+    "value": 6,
+    "type": "number",
+    "description": "Stagger stops after this many items; the rest enter together.",
+    "ref": null
+  },
+  "motion.distance.sm": {
+    "value": {
+      "value": 4,
+      "unit": "px"
+    },
+    "type": null,
+    "description": "Enter offset for small elements: menus, toasts, rows.",
+    "ref": null
+  },
+  "motion.distance.md": {
+    "value": {
+      "value": 8,
+      "unit": "px"
+    },
+    "type": null,
+    "description": "Enter offset for panels, cards and sections.",
+    "ref": null
+  },
+  "motion.exit-ratio": {
+    "value": 0.7,
+    "type": "number",
+    "description": "Exit duration as a share of the entry duration.",
     "ref": null
   },
   "size.icon-sm": {
@@ -1769,5 +2017,571 @@
     "type": null,
     "description": null,
     "ref": null
+  },
+  "material.glass.blur": {
+    "value": {
+      "value": 16,
+      "unit": "px"
+    },
+    "type": "dimension",
+    "description": "Backdrop blur for glass chrome.",
+    "ref": null
+  },
+  "material.glass.saturate": {
+    "value": 1.4,
+    "type": "number",
+    "description": "Backdrop saturation for glass chrome.",
+    "ref": null
+  },
+  "material.grain.opacity": {
+    "value": 0.025,
+    "type": "number",
+    "description": "Noise on large brand surfaces only. 2.5%.",
+    "ref": null
+  },
+  "material.spotlight.size": {
+    "value": {
+      "value": 320,
+      "unit": "px"
+    },
+    "type": "dimension",
+    "description": "Radius of the pointer spotlight.",
+    "ref": null
+  },
+  "focus.width": {
+    "value": {
+      "value": 2,
+      "unit": "px"
+    },
+    "type": "dimension",
+    "description": null,
+    "ref": null
+  },
+  "focus.offset": {
+    "value": {
+      "value": 2,
+      "unit": "px"
+    },
+    "type": "dimension",
+    "description": null,
+    "ref": null
+  },
+  "focus.tick": {
+    "value": {
+      "value": 6,
+      "unit": "px"
+    },
+    "type": "dimension",
+    "description": "Diamond corner ticks on key actions.",
+    "ref": null
+  },
+  "product.steps.dark.tint": {
+    "value": "300",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.steps.dark.series": {
+    "value": "400",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.steps.light.tint": {
+    "value": "700",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.steps.light.series": {
+    "value": "600",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.land.tint": {
+    "value": "leaf",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.land.series": {
+    "value": "leaf amber lake neutral",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.land.icon": {
+    "value": "map",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.land.label": {
+    "value": "Cipher Land",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.capital.tint": {
+    "value": "lake",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.capital.series": {
+    "value": "lake leaf amber neutral",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.capital.icon": {
+    "value": "landmark",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.capital.label": {
+    "value": "Cipher Capital",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.permit.tint": {
+    "value": "amber",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.permit.series": {
+    "value": "amber lake leaf neutral",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.permit.icon": {
+    "value": "file-badge",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "product.permit.label": {
+    "value": "Cipher Permit",
+    "type": "string",
+    "description": null,
+    "ref": null
+  },
+  "component.button.primary.bg": {
+    "value": "#2FA984",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.accent.fill}"
+  },
+  "component.button.primary.bg-hover": {
+    "value": "#4FBB97",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.accent.fill-hover}"
+  },
+  "component.button.primary.bg-active": {
+    "value": "#00906C",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.accent.fill-active}"
+  },
+  "component.button.primary.fg": {
+    "value": "#0F0C09",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.accent.on}"
+  },
+  "component.button.secondary.bg": {
+    "value": "#13100D",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.bg.raised}"
+  },
+  "component.button.secondary.bg-hover": {
+    "value": "#201C17",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.bg.hover}"
+  },
+  "component.button.secondary.bg-active": {
+    "value": "#29241F",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.bg.active}"
+  },
+  "component.button.secondary.fg": {
+    "value": "#F4EFEA",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.text.primary}"
+  },
+  "component.button.secondary.border": {
+    "value": "#29241F",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.border.default}"
+  },
+  "component.button.ghost.bg": {
+    "value": "transparent",
+    "type": "color",
+    "description": null,
+    "ref": null
+  },
+  "component.button.ghost.bg-hover": {
+    "value": "#201C17",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.bg.hover}"
+  },
+  "component.button.ghost.bg-active": {
+    "value": "#29241F",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.bg.active}"
+  },
+  "component.button.ghost.fg": {
+    "value": "#F4EFEA",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.text.primary}"
+  },
+  "component.button.danger.bg": {
+    "value": "#EB8373",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.danger.fill}"
+  },
+  "component.button.danger.fg": {
+    "value": "#0F0C09",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.danger.on}"
+  },
+  "component.button.verify.bg": {
+    "value": "#03261B",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.accent.subtle}"
+  },
+  "component.button.verify.fg": {
+    "value": "#4FBB97",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.accent.text}"
+  },
+  "component.button.verify.border": {
+    "value": "#007E5B",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.accent.border}"
+  },
+  "component.button.radius": {
+    "value": {
+      "value": 8,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": "{radius.md}"
+  },
+  "component.button.press-scale": {
+    "value": 0.98,
+    "type": "number",
+    "description": null,
+    "ref": null
+  },
+  "component.input.bg": {
+    "value": "#181511",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.bg.inset}"
+  },
+  "component.input.border": {
+    "value": "#29241F",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.border.default}"
+  },
+  "component.input.border-hover": {
+    "value": "#4A4540",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.border.strong}"
+  },
+  "component.input.border-error": {
+    "value": "#A74639",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.danger.border}"
+  },
+  "component.input.radius": {
+    "value": {
+      "value": 8,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": "{radius.md}"
+  },
+  "component.card.bg": {
+    "value": "#13100D",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.bg.raised}"
+  },
+  "component.card.border": {
+    "value": "#29241F",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.border.default}"
+  },
+  "component.card.radius": {
+    "value": {
+      "value": 12,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": "{radius.lg}"
+  },
+  "component.card.highlight": {
+    "value": "#F9F5F012",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.surface.highlight}"
+  },
+  "component.card.lift": {
+    "value": {
+      "value": -1,
+      "unit": "px"
+    },
+    "type": "dimension",
+    "description": null,
+    "ref": null
+  },
+  "component.popover.bg": {
+    "value": "#181511",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.bg.overlay}"
+  },
+  "component.popover.border": {
+    "value": "#29241F",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.border.default}"
+  },
+  "component.popover.radius": {
+    "value": {
+      "value": 12,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": "{radius.lg}"
+  },
+  "component.popover.shadow": {
+    "value": [
+      {
+        "color": "#0000000F",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      {
+        "color": "#0000001A",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 4,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 8,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -2,
+          "unit": "px"
+        }
+      },
+      {
+        "color": "#0000001F",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 12,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -6,
+          "unit": "px"
+        }
+      }
+    ],
+    "type": null,
+    "description": null,
+    "ref": "{elevation.2}"
+  },
+  "component.popover.offset": {
+    "value": {
+      "value": 8,
+      "unit": "px"
+    },
+    "type": "dimension",
+    "description": null,
+    "ref": null
+  },
+  "component.dialog.bg": {
+    "value": "#201C17",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.bg.modal}"
+  },
+  "component.dialog.border": {
+    "value": "#29241F",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.border.default}"
+  },
+  "component.dialog.radius": {
+    "value": {
+      "value": 20,
+      "unit": "px"
+    },
+    "type": null,
+    "description": null,
+    "ref": "{radius.xl}"
+  },
+  "component.dialog.shadow": {
+    "value": [
+      {
+        "color": "#00000014",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      {
+        "color": "#0000001F",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 16,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -4,
+          "unit": "px"
+        }
+      },
+      {
+        "color": "#00000038",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 24,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 56,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -12,
+          "unit": "px"
+        }
+      }
+    ],
+    "type": null,
+    "description": null,
+    "ref": "{elevation.3}"
+  },
+  "component.dialog.scrim": {
+    "value": "#0F0C09A8",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.surface.scrim}"
+  },
+  "component.glass.bg": {
+    "value": "#181511B8",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.surface.glass}"
+  },
+  "component.glass.bg-solid": {
+    "value": "#181511",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.surface.glass-solid}"
+  },
+  "component.glass.border": {
+    "value": "#201C17",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.border.subtle}"
+  },
+  "component.skeleton.bg": {
+    "value": "#181511",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.bg.inset}"
+  },
+  "component.skeleton.sheen": {
+    "value": "#F9F5F012",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.surface.highlight}"
+  },
+  "component.focus.ring": {
+    "value": "#F4EFEA",
+    "type": null,
+    "description": null,
+    "ref": "{color.semantic.focus.ring}"
   }
 }

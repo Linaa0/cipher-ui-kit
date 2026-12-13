@@ -1,0 +1,123 @@
+/* CSS half of the Cipher motion system. Durations and curves come from tokens. Opacity and transform only,
+   except SVG stroke drawing, which is paint-only. */
+
+/* ---------------------------------------------------------------- pointer spotlight
+   --cx-spot-x / --cx-spot-y are written by useSpotlight inside requestAnimationFrame. */
+.cx-spotlight {
+  position: relative;
+  isolation: isolate;
+  --cx-spot-color: var(--cx-color-spotlight);
+}
+.cx-spotlight[data-spotlight="verified"] { --cx-spot-color: var(--cx-color-spotlight-verified); }
+.cx-spotlight::before,
+.cx-spotlight::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--cx-duration-base) var(--cx-ease-standard);
+}
+/* border light: a 1px ring masked out of a radial gradient centred on the pointer */
+.cx-spotlight::before {
+  inset: calc(-1 * var(--cx-border-width-hairline));
+  padding: var(--cx-border-width-hairline);
+  background: radial-gradient(
+    var(--cx-material-spotlight-size) circle at var(--cx-spot-x, 50%) var(--cx-spot-y, 50%),
+    var(--cx-spot-color),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  z-index: 1;
+}
+/* inner glow, much weaker than the border */
+.cx-spotlight::after {
+  inset: 0;
+  background: radial-gradient(
+    calc(var(--cx-material-spotlight-size) * 0.75) circle at var(--cx-spot-x, 50%) var(--cx-spot-y, 50%),
+    var(--cx-spot-color),
+    transparent 70%
+  );
+  z-index: -1;
+}
+.cx-spotlight[data-lit]::before { opacity: 1; }
+.cx-spotlight[data-lit]::after { opacity: 0.35; }
+
+/* ---------------------------------------------------------------- number roll */
+.cx-roll { display: inline-flex; font-variant-numeric: tabular-nums; }
+.cx-roll-track { display: inline-flex; }
+.cx-roll-digit { display: inline-block; height: 1.2em; line-height: 1.2em; overflow: hidden; }
+.cx-roll-static { display: inline-block; line-height: 1.2em; white-space: pre; }
+.cx-roll-col {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--cx-roll) * -10%));
+  transition: transform var(--cx-duration-slow) var(--cx-ease-standard);
+}
+.cx-roll-col > span { height: 1.2em; }
+
+/* ---------------------------------------------------------------- seal progress */
+.cx-seal-progress-ring {
+  stroke-dasharray: var(--cx-progress) 1;
+  transition: stroke-dasharray var(--cx-duration-slow) var(--cx-ease-standard);
+}
+.cx-seal-progress-step { opacity: 0.18; transition: opacity var(--cx-duration-base) var(--cx-ease-standard); }
+.cx-seal-progress-step[data-on] { opacity: 1; }
+
+/* ---------------------------------------------------------------- scroll reveal (brand register only) */
+@supports (animation-timeline: view()) {
+  .cx-reveal {
+    animation: cx-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+@keyframes cx-reveal {
+  from { opacity: 0; transform: translateY(calc(var(--cx-distance-md) * 3)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------------------------------------------------------- page transitions (View Transitions API)
+   Browsers without the API swap pages instantly, which is also what reduced motion gets. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--cx-duration-base);
+  animation-timing-function: var(--cx-ease-standard);
+}
+::view-transition-old(*) { animation-duration: calc(var(--cx-duration-base) * var(--cx-exit-ratio)); }
+
+/* ---------------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cx-reveal { animation: none; }
+  .cx-roll-col, .cx-seal-progress-ring { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+[data-motion="reduce"] .cx-reveal { animation: none; }
+[data-motion="reduce"] .cx-roll-col,
+[data-motion="reduce"] .cx-seal-progress-ring { transition: none; }
+
+/* ---------------------------------------------------------------- origin-aware pop (popovers, menus, tooltips)
+   Set --cx-origin to the trigger-facing edge, e.g. var(--radix-popover-content-transform-origin).
+   Radix keeps the element mounted until the exit animation ends. Exits run at 70% of the entry. */
+.cx-pop[data-state="open"],
+.cx-pop[data-state="delayed-open"] {
+  transform-origin: var(--cx-origin, center);
+  animation: cx-pop-in var(--cx-duration-fast) var(--cx-ease-enter);
+}
+.cx-pop[data-state="closed"] {
+  transform-origin: var(--cx-origin, center);
+  animation: cx-pop-out calc(var(--cx-duration-fast) * var(--cx-exit-ratio)) var(--cx-ease-exit) forwards;
+}
+@keyframes cx-pop-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes cx-pop-out { to { opacity: 0; transform: scale(0.96); } }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes cx-pop-in { from { opacity: 0; } }
+  @keyframes cx-pop-out { to { opacity: 0; } }
+}
+[data-motion="reduce"] .cx-pop[data-state] { animation-name: cx-fade-in; }
+[data-motion="reduce"] .cx-pop[data-state="closed"] { animation-name: cx-fade-out; }
+@keyframes cx-fade-in { from { opacity: 0; } }
+@keyframes cx-fade-out { to { opacity: 0; } }

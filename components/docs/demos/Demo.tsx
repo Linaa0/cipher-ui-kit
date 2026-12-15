@@ -12,6 +12,10 @@ const VIEWS = {
   navigation: dynamic<ViewProps>(() => import("./navigation").then((m) => m.View)),
   overlays: dynamic<ViewProps>(() => import("./overlays").then((m) => m.View)),
   display: dynamic<ViewProps>(() => import("./display").then((m) => m.View)),
+  identity: dynamic<ViewProps>(() => import("./identity").then((m) => m.View)),
+  flows: dynamic<ViewProps>(() => import("./flows").then((m) => m.View)),
+  data: dynamic<ViewProps>(() => import("./data").then((m) => m.View)),
+  shell: dynamic<ViewProps>(() => import("./shell").then((m) => m.View)),
 };
 
 export function Demo({ group, slug, part }: { group: DemoGroup } & ViewProps) {

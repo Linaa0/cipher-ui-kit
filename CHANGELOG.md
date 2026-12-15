@@ -2,6 +2,40 @@
 
 All notable changes to the Cipher UI Kit. The kit follows [semantic versioning](https://semver.org): breaking token or component API changes bump the major version once the kit reaches 1.0.
 
+## 0.7.0 · 15 Dec 2026 · Brand blocks and landing page (Phase 5)
+
+### Added
+- **Brand blocks in `components/blocks`**, copy always passed as props: `Hero` with `AssemblingSeal` (lattice points leave the Imigongo field, travel into the rings, the seal settles; CSS only, about 1.3s, finished seal under reduced motion), `BentoGrid` and `BentoCell` (live components as illustrations), `ScrollStory` (pinned visual that follows the step in view; no scroll-jacking), `TrustStrip`, `Testimonial`, `Pricing` (period toggle rolls the prices), `Faq`, `Footer`, `BlockSection`.
+- **`/blocks`** docs page and **`/landing`**, a full marketing page composed only from blocks and kit components. All company facts and quotes on it are labelled as sample copy.
+- **Overview:** the hero seal now assembles from the lattice; a Library section links components, patterns, screens, blocks and the landing page.
+
+## 0.6.0 · 15 Dec 2026 · Patterns and screens (Phase 4)
+
+### Added
+- **`/patterns`:** forms (error summary that takes focus and links to fields, errors that clear as they are fixed), empty states (first use, no results, nothing new, no access), loading (layout-matched skeletons, the seal loader only while checking), errors (field, section, offline, and Disputed as an honest answer), notifications (toast vs notice vs feed). Live examples and rules for each.
+- **`/screens`** with four full screens outside the docs chrome: Land record detail (desktop), Verify by QR (phone, with a type-the-ID drawer), Capital portfolio dashboard, and a Permit application flow. Each has Ctrl+K search, theme and density toggles in the top bar, and a skip link.
+- `Notice` (`components/ui/Notice.tsx`): inline notice in four tones; danger and warning are announced.
+- `VerificationFlow` gains `outcome` (default `verified`): any other state ends with that seal and no lock-in, so a submitted application ends Pending.
+- `DataTable` gains `defaultSort`.
+
+## 0.5.0 · 13 Dec 2026 · Cipher components (Phase 3)
+
+### Added
+- **14 Cipher signature components in `components/cipher`**, each imported from its own file (`index.ts` lists them). They use only `components/ui`, `components/seal`, `components/motion` and tokens.
+  - Signature: `SealBadge` (micro and small optical sizes, optional verifier), `HashChip` (middle truncation, copy with a check morph) and `Fingerprint` (a deterministic Imigongo identicon per hash), `RecordCard` (Land, Capital and Permit variants; pointer spotlight and 1px lift), `ProofPanel` (chain of custody with diamond markers, a line that draws in on scroll, expandable hash and signature).
+  - Flows: `VerificationFlow` (submit, review, attest, sealed; the seal locks in and the record card rises into place), `VerifyByQr` (seal-ring viewfinder, scan line, rising result sheet; you supply the camera feed), `DocumentViewer` (thumbnails, zoom, a tamper check that sweeps the page and stamps the seal), `ParcelMap` (SVG plot, hairline neighbours, mono corner coordinates, accent fill only when verified).
+  - Data: `DataTable` (virtualised for 10,000 rows, sortable, sticky header, pointer and keyboard column resize, selection, seal column, row expansion, lattice loading, error and empty states), `CommandPalette` and `useCommandShortcut` (Ctrl+K / ⌘K, grouped results, recent items, glass, scale-and-fade from the centre), `ActivityFeed` (grouped by day, relative times with the absolute time on hover and focus, live entries slide in; audit variant), `StatTile` and `Sparkline` (rolling tabular digits, delta that knows whether up is good), `EmptyState` (four Imigongo motifs, one action).
+  - Shell: `AppShell` (collapsible sidebar with product switcher, top bar slots for breadcrumb, search and controls, mobile bottom tab bar).
+- **Strings:** about 50 new keys in `EN_STRINGS` for the Cipher components (copy hash, chain of custody, tamper check results, table controls, relative-day labels …).
+- **Docs:** a page for each component under Signature, Flows, Data and Shell; the sidebar lists Cipher components before primitives.
+- **Tests:** 20 new interaction checks (hash copy, palette search by ID segment, table sort, resize, expansion and scrolling to row 10,000, the sealed flow, tamper check, QR result on a phone, shell collapse and product switch, live feed entry).
+
+### Changed
+- Breadcrumb links are at least 24px tall (WCAG 2.2 target size).
+
+### Dependencies
+None new. `@tanstack/react-virtual`, `cmdk` and `@radix-ui/react-collapsible` were already installed and are now used here.
+
 ## 0.4.0 · 13 Dec 2026 · Primitives (Phase 2)
 
 ### Added

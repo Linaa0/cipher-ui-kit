@@ -31,4 +31,21 @@ export const COMPONENT_LIST: [slug: string, name: string][] = [
   ["skeleton", "Skeleton"],
   ["progress", "Progress"],
   ["divider", "Divider"],
+  ["seal-badge", "Seal badge"],
+  ["hash-chip", "Hash chip"],
+  ["record-card", "Record card"],
+  ["proof-panel", "Proof panel"],
+  ["verification-flow", "Verification flow"],
+  ["verify-by-qr", "Verify by QR"],
+  ["document-viewer", "Document viewer"],
+  ["parcel-map", "Parcel map"],
+  ["data-table", "Data table"],
+  ["command-palette", "Command palette"],
+  ["activity-feed", "Activity feed"],
+  ["stat-tile", "Stat tile"],
+  ["empty-state", "Empty state"],
+  ["app-shell", "App shell"],
 ];
+
+/** The first entries are the Phase 2 primitives; the rest are Cipher components. */
+export const PRIMITIVE_COUNT = 30;

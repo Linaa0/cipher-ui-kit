@@ -5,6 +5,8 @@
 @import "../components/surface/surface.css";
 @import "../components/motion/motion.css";
 @import "../components/ui/ui.css";
+@import "../components/cipher/cipher.css";
+@import "../components/blocks/blocks.css";
 
 @layer base {
   html {

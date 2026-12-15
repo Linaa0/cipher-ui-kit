@@ -1,4 +1,4 @@
-import { COMPONENT_LIST } from "./component-list";
+import { COMPONENT_LIST, PRIMITIVE_COUNT } from "./component-list";
 
 export interface NavItem {
   href: string;
@@ -36,12 +36,18 @@ export const NAV: NavGroup[] = [
     title: "Library",
     items: [
       { href: "/components", label: "All components" },
-      { href: "/patterns", label: "Patterns", pending: "Step 4" },
-      { href: "/screens", label: "Screens", pending: "Step 4" },
+      { href: "/patterns", label: "Patterns" },
+      { href: "/screens", label: "Screens" },
+      { href: "/blocks", label: "Brand blocks" },
+      { href: "/landing", label: "Landing page" },
     ],
   },
   {
-    title: "Components",
-    items: COMPONENT_LIST.map(([slug, label]) => ({ href: `/components/${slug}`, label })),
+    title: "Cipher components",
+    items: COMPONENT_LIST.slice(PRIMITIVE_COUNT).map(([slug, label]) => ({ href: `/components/${slug}`, label })),
+  },
+  {
+    title: "Primitives",
+    items: COMPONENT_LIST.slice(0, PRIMITIVE_COUNT).map(([slug, label]) => ({ href: `/components/${slug}`, label })),
   },
 ];

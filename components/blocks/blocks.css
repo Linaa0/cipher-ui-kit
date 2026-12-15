@@ -1,0 +1,54 @@
+/* Brand and marketing blocks. Brand register: narrative durations, transform and opacity only. */
+
+/* ---------------------------------------------------------------- assembling seal
+   1. the lattice field is there (opacity .6) and dims as the seal forms
+   2. accent diamonds leave their lattice nodes and travel into the rings (staggered, narrative)
+   3. the drawn seal fades in over them while the particles fade out */
+.cx-assemble-field { animation: cx-assemble-dim var(--cx-duration-narrative) var(--cx-ease-standard) both; animation-delay: var(--cx-duration-slow); }
+@keyframes cx-assemble-dim { from { opacity: 0.7; } to { opacity: 0.25; } }
+
+.cx-assemble-part {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    cx-assemble-in var(--cx-duration-narrative) var(--cx-ease-standard) both,
+    cx-assemble-out var(--cx-duration-base) var(--cx-ease-exit) forwards;
+  animation-delay:
+    calc(var(--d) * var(--cx-duration-slow)),
+    calc(var(--cx-duration-narrative) + var(--cx-duration-slow) + var(--cx-duration-fast));
+}
+@keyframes cx-assemble-in {
+  from { opacity: 0.3; transform: translate(var(--dx), var(--dy)) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cx-assemble-out { to { opacity: 0; } }
+
+.cx-assemble-seal { animation: cx-assemble-seal var(--cx-duration-base) var(--cx-ease-enter) both; animation-delay: calc(var(--cx-duration-narrative) + var(--cx-duration-slow)); }
+@keyframes cx-assemble-seal { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-assemble-field { animation: none; opacity: 0.25; }
+  .cx-assemble-part { animation: none; opacity: 0; }
+  .cx-assemble-seal { animation: none; }
+}
+[data-motion="reduce"] .cx-assemble-field { animation: none; opacity: 0.25; }
+[data-motion="reduce"] .cx-assemble-part { animation: none; opacity: 0; }
+[data-motion="reduce"] .cx-assemble-seal { animation: none; }
+
+/* ---------------------------------------------------------------- scroll story
+   The active step's visual is shown; others sit underneath at 0 opacity. */
+.cx-story-visual { transition: opacity var(--cx-duration-slow) var(--cx-ease-standard), transform var(--cx-duration-slow) var(--cx-ease-standard); }
+.cx-story-visual:not([data-active]) { opacity: 0; transform: translateY(var(--cx-space-3)) scale(0.98); pointer-events: none; }
+.cx-story-step { transition: opacity var(--cx-duration-base) var(--cx-ease-standard); }
+.cx-story-step:not([data-active]) { opacity: 0.45; }
+@media (prefers-reduced-motion: reduce) {
+  .cx-story-visual, .cx-story-step { transition: none; }
+  .cx-story-visual:not([data-active]) { transform: none; }
+}
+
+/* ---------------------------------------------------------------- bento cell spotlight lift */
+.cx-bento-cell { transition: transform var(--cx-duration-fast) var(--cx-ease-standard), border-color var(--cx-duration-fast) var(--cx-ease-standard); }
+@media (hover: hover) {
+  .cx-bento-cell:hover { transform: translateY(var(--cx-card-lift)); border-color: var(--cx-color-line-strong); }
+}
+@media (prefers-reduced-motion: reduce) { .cx-bento-cell:hover { transform: none; } }

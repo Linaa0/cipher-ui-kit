@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Seal } from "@/components/seal/Seal";
+import { AssemblingSeal } from "@/components/blocks/AssemblingSeal";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { Pattern } from "@/components/brand/Pattern";
 import { Icon } from "@/components/icon/Icon";
@@ -13,7 +13,16 @@ const PRINCIPLES = [
   ["Built for every hand", "A 360px Android on 3G and a fund manager on two monitors use the same system."],
 ] as const;
 
+const LIB_NOTES: Record<string, string> = {
+  "/components": "30 primitives and 14 Cipher components",
+  "/patterns": "Forms, empty, loading, errors, notifications",
+  "/screens": "Four full screens, built only from the kit",
+  "/blocks": "Hero, bento, story, pricing, FAQ, footer",
+  "/landing": "The blocks composed into one page",
+};
+
 export default function Overview() {
+  const library = NAV.filter((g) => g.title === "Library").flatMap((g) => g.items);
   const foundations = NAV.filter((g) => g.title === "Foundations" || g.title === "Brand").flatMap((g) => g.items);
   return (
     <>
@@ -28,12 +37,12 @@ export default function Overview() {
               accent, so a landowner in Musanze and an auditor in Kigali both know they are looking at a Cipher record.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 font-mono text-mono-s text-fg-tertiary">
-              <span>Version 0.4 · Primitives</span>
-              <span>Updated 13 Dec 2026</span>
+              <span>Version 0.7 · Brand and landing</span>
+              <span>Updated 15 Dec 2026</span>
             </div>
           </div>
           <div className="col-span-12 mt-12 flex items-end lg:col-span-4 lg:mt-0 lg:justify-end">
-            <Seal state="verified" size={176} animate label="Cipher Seal, verified" />
+            <AssemblingSeal size={200} />
           </div>
         </div>
       </section>
@@ -52,6 +61,30 @@ export default function Overview() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="library" className="border-b border-line">
+        <div className="mx-auto max-w-[1200px] px-4 py-12 md:px-8 lg:px-12 lg:py-16">
+          <h2 id="library" className="eyebrow mb-6 text-overline text-fg-tertiary">
+            Library
+          </h2>
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {library.map((f) => (
+              <li key={f.href}>
+                <Link
+                  href={f.href}
+                  className="cx-bento-cell group flex min-h-24 flex-col justify-between gap-6 rounded-lg border border-line bg-raised p-5"
+                >
+                  <span className="text-h4">{f.label}</span>
+                  <span className="flex items-center gap-2 text-caption text-fg-secondary">
+                    {LIB_NOTES[f.href] ?? "Open"}
+                    <Icon icon={ArrowRight} size="sm" className="ml-auto text-fg-tertiary transition-transform duration-fast ease-standard group-hover:translate-x-0.5 group-hover:text-fg rtl:-scale-x-100" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

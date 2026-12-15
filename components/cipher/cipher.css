@@ -1,0 +1,117 @@
+/* Cipher signature components. Tokens only; transform and opacity for motion. */
+
+/* ---------------------------------------------------------------- copy → check morph */
+.cx-morph-out { transition: opacity var(--cx-duration-fast) var(--cx-ease-exit), transform var(--cx-duration-fast) var(--cx-ease-exit); transform-origin: center; transform-box: fill-box; }
+.cx-morph-in { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset var(--cx-duration-base) var(--cx-ease-enter), opacity var(--cx-duration-instant) linear; }
+[data-copied] .cx-morph-out { opacity: 0; transform: scale(0.6); }
+[data-copied] .cx-morph-in { stroke-dashoffset: 0; opacity: 1; }
+
+/* ---------------------------------------------------------------- record card */
+.cx-record {
+  background: var(--cx-card-bg);
+  border: var(--cx-border-width-hairline) solid var(--cx-card-border);
+  border-radius: var(--cx-card-radius);
+  box-shadow: inset 0 1px 0 0 var(--cx-card-highlight);
+  transition: transform var(--cx-duration-fast) var(--cx-ease-standard), box-shadow var(--cx-duration-fast) var(--cx-ease-standard);
+}
+@media (hover: hover) {
+  .cx-record[data-interactive]:hover { transform: translateY(var(--cx-card-lift)); box-shadow: inset 0 1px 0 0 var(--cx-card-highlight), var(--cx-elevation-2); }
+}
+/* A 2px product stripe on the leading edge: identity, not status. */
+.cx-record::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--cx-space-4);
+  inset-inline-start: calc(var(--cx-border-width-hairline) * -1);
+  width: calc(var(--cx-space-1) / 2);
+  border-radius: var(--cx-radius-full);
+  background: var(--cx-product-tint);
+  opacity: 0.8;
+}
+
+/* ---------------------------------------------------------------- proof panel timeline */
+.cx-timeline { position: relative; }
+.cx-timeline-line {
+  position: absolute;
+  inset-block: var(--cx-space-3);
+  inset-inline-start: calc(var(--cx-space-3) - 0.5px);
+  width: 1px;
+  background: var(--cx-color-line-strong);
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  .cx-timeline-line {
+    animation: cx-line-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+}
+@keyframes cx-line-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.cx-timeline-marker { transition: transform var(--cx-duration-base) var(--cx-ease-lock); }
+
+/* ---------------------------------------------------------------- stepper */
+.cx-step-bar { transform-origin: left center; transition: transform var(--cx-duration-slow) var(--cx-ease-standard); }
+[dir="rtl"] .cx-step-bar { transform-origin: right center; }
+
+/* ---------------------------------------------------------------- QR viewfinder */
+.cx-scanline {
+  position: absolute;
+  inset-inline: 10%;
+  top: 10%;
+  height: calc(var(--cx-space-1) / 2);
+  border-radius: var(--cx-radius-full);
+  background: linear-gradient(90deg, transparent, var(--cx-color-accent-line), transparent);
+  animation: cx-scan calc(var(--cx-duration-slow) * 6) var(--cx-ease-standard) infinite alternate;
+}
+@keyframes cx-scan { to { transform: translateY(calc(var(--cx-scan-travel, 0px))); } }
+
+/* ---------------------------------------------------------------- document tamper check */
+.cx-tamper-sweep {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 18%;
+  background: linear-gradient(180deg, transparent, var(--cx-color-spotlight) 70%, var(--cx-color-line-strong) 100%);
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.cx-tamper-sweep[data-run] { animation: cx-sweep var(--cx-duration-narrative) var(--cx-ease-standard) forwards; }
+@keyframes cx-sweep { to { transform: translateY(560%); } }
+.cx-stamp { animation: cx-stamp var(--cx-duration-slow) var(--cx-ease-lock) both; }
+@keyframes cx-stamp { from { opacity: 0; transform: scale(1.4) rotate(-8deg); } to { opacity: 1; transform: scale(1) rotate(-8deg); } }
+
+/* ---------------------------------------------------------------- parcel map */
+.cx-parcel-outline { stroke-dasharray: 1; stroke-dashoffset: 1; animation: cx-path-draw var(--cx-duration-narrative) var(--cx-ease-standard) forwards; }
+.cx-parcel-fill { opacity: 0; animation: cx-fade-in var(--cx-duration-slow) var(--cx-ease-enter) var(--cx-duration-slow) forwards; }
+@keyframes cx-path-draw { to { stroke-dashoffset: 0; } }
+
+/* ---------------------------------------------------------------- data table */
+.cx-table-row { transition: background-color var(--cx-duration-instant) var(--cx-ease-standard); }
+.cx-resize-handle { touch-action: none; }
+.cx-resize-handle::after { content: ""; position: absolute; inset-block: 25%; inset-inline-end: 3px; width: 1px; background: var(--cx-color-line); transition: background-color var(--cx-duration-instant) var(--cx-ease-standard); }
+.cx-resize-handle:hover::after,
+.cx-resize-handle[data-active]::after,
+.cx-resize-handle:focus-visible::after { background: var(--cx-color-fg-secondary); }
+
+/* ---------------------------------------------------------------- command palette */
+.cx-command[data-state="open"] { animation: cx-command-in var(--cx-duration-base) var(--cx-ease-enter); }
+.cx-command[data-state="closed"] { animation: cx-command-out calc(var(--cx-duration-base) * var(--cx-exit-ratio)) var(--cx-ease-exit) forwards; }
+@keyframes cx-command-in { from { opacity: 0; transform: translateX(-50%) scale(0.97); } }
+@keyframes cx-command-out { to { opacity: 0; transform: translateX(-50%) scale(0.97); } }
+
+/* ---------------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cx-record[data-interactive]:hover { transform: none; }
+  .cx-timeline-line { animation: none; }
+  .cx-scanline { animation: none; top: 50%; }
+  .cx-tamper-sweep[data-run] { animation: none; }
+  .cx-stamp { animation: cx-fade-in var(--cx-duration-fast) linear both; transform: rotate(-8deg); }
+  .cx-parcel-outline { animation: none; stroke-dashoffset: 0; }
+  .cx-parcel-fill { animation: none; opacity: 1; }
+  .cx-command[data-state] { animation-name: cx-fade-in; transform: translateX(-50%); }
+  .cx-morph-in, .cx-morph-out, .cx-step-bar { transition-duration: 0s; }
+}
+[data-motion="reduce"] .cx-timeline-line,
+[data-motion="reduce"] .cx-scanline,
+[data-motion="reduce"] .cx-parcel-outline,
+[data-motion="reduce"] .cx-parcel-fill { animation: none; stroke-dashoffset: 0; opacity: 1; }

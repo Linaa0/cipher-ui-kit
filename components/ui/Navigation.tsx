@@ -21,7 +21,7 @@ export interface BreadcrumbsProps {
 /** Where you are. The last item is the current page and is not a link. Middle items collapse on phones. */
 export function Breadcrumbs({ items, renderLink, className }: BreadcrumbsProps) {
   const s = useStrings();
-  const link = "rounded-sm text-fg-secondary transition-colors duration-instant ease-standard hover:text-fg";
+  const link = "inline-flex min-h-6 items-center rounded-sm text-fg-secondary transition-colors duration-instant ease-standard hover:text-fg";
   return (
     <nav aria-label={s.breadcrumb} className={className}>
       <ol className="flex flex-wrap items-center gap-1.5 text-body-s">

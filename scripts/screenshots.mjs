@@ -10,7 +10,8 @@ const STEP = args.step ?? "step-2";
 const ROUTES = args.only
   ? args.only.split(",")
   : ["/", "/foundations/color", "/foundations/typography", "/foundations/layout", "/foundations/shape", "/foundations/motion",
-     "/foundations/icons", "/foundations/seal", "/foundations/logo", "/foundations/pattern", "/components",
+     "/foundations/icons", "/foundations/seal", "/foundations/logo", "/foundations/pattern", "/components", "/patterns", "/screens",
+     "/screens/land-record", "/screens/capital", "/screens/permit", "/screens/verify",
      ...[...readFileSync("components/docs/component-list.ts", "utf8").matchAll(/\["([^"]+)"/g)].map((m) => `/components/${m[1]}`)];
 const WIDTHS = (args.widths ?? "360,768,1440").split(",").map(Number);
 const THEMES = (args.themes ?? "dark,light").split(",");

@@ -232,6 +232,233 @@ const preview = (page) => page.locator("#preview figure");
   await ctx.close();
 }
 
+// ---- Phase 3: Cipher components ----
+
+// Hash chip copies and morphs to a check
+{
+  const { ctx, page } = await open("/components/hash-chip");
+  await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+  const chip = preview(page).getByRole("button", { name: /Copy hash/ }).first();
+  await chip.click();
+  await page.waitForTimeout(300);
+  check("Hash chip: copied state shows check", (await chip.getAttribute("data-copied")) !== null);
+  const clip = await page.evaluate(() => navigator.clipboard.readText().catch(() => ""));
+  check("Hash chip: copies the full hash", clip.startsWith("0x7f3a") && clip.length > 20, clip);
+  await page.screenshot({ path: `${OUT}/hash-copied.png`, clip: await clipAround(page, chip, 420, 160) });
+  await ctx.close();
+}
+
+// Command palette: Ctrl+K, search by ID segment, run
+{
+  const { ctx, page } = await open("/components/command-palette");
+  await page.keyboard.press("Control+k");
+  const dlg = page.getByRole("dialog");
+  await dlg.waitFor();
+  check("Command palette: Ctrl+K opens", await dlg.isVisible());
+  await page.keyboard.type("1003");
+  await page.waitForTimeout(250);
+  const opts = await dlg.getByRole("option").allTextContents();
+  check("Command palette: finds a record by ID segment", opts.length >= 1 && opts.every((o) => o.includes("1003")), opts.join("|"));
+  await page.screenshot({ path: `${OUT}/command-palette.png`, clip: { x: 240, y: 60, width: 800, height: 520 } });
+  await axe(page, "Command palette");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  check("Command palette: Enter runs and closes", (await dlg.count()) === 0 && (await preview(page).textContent()).includes("Ran: Opened"));
+  await ctx.close();
+}
+
+// Data table: virtualised, sort, expand, keyboard resize
+{
+  const { ctx, page } = await open("/components/data-table");
+  const grid = preview(page).getByRole("grid");
+  check("Data table: 10,000 rows announced", (await grid.getAttribute("aria-rowcount")) === "10001");
+  const rendered = await grid.locator('[role=row][aria-rowindex]').count();
+  check("Data table: virtualised (few rows in the DOM)", rendered < 60, String(rendered));
+  await grid.getByRole("button", { name: "Area (m²)", exact: true }).click();
+  await page.waitForTimeout(200);
+  const sort = await grid.locator('[role=columnheader][aria-sort="ascending"]').count();
+  check("Data table: sorts ascending", sort === 1);
+  const sep = grid.getByRole("separator", { name: "Resize Owner column" });
+  const w0 = Number(await sep.getAttribute("aria-valuenow"));
+  await sep.focus();
+  await page.keyboard.press("ArrowRight");
+  const w1 = Number(await sep.getAttribute("aria-valuenow"));
+  check("Data table: arrow key resizes column", w1 === w0 + 16, `${w0} → ${w1}`);
+  await grid.getByRole("button", { name: "Show details" }).first().click();
+  await page.waitForTimeout(300);
+  check("Data table: row expands", (await grid.getByRole("button", { name: /Copy hash/ }).count()) > 0);
+  await grid.locator("[role=row][aria-rowindex] input[type=checkbox], [role=row][aria-rowindex] button[role=checkbox]").nth(2).click();
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: `${OUT}/data-table.png`, clip: await clipAround(page, grid, 900, 520) });
+  await grid.evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await page.waitForTimeout(300);
+  const last = await grid.locator("[role=row][aria-rowindex]").last().getAttribute("aria-rowindex");
+  check("Data table: scrolls to the last row", Number(last) >= 9990, last);
+  await ctx.close();
+}
+
+// Verification flow to sealed
+{
+  const { ctx, page } = await open("/components/verification-flow");
+  await preview(page).getByRole("button", { name: "Continue" }).click();
+  await preview(page).getByRole("button", { name: "Continue" }).click();
+  await preview(page).getByRole("button", { name: "Seal this record" }).click();
+  await page.waitForTimeout(1600);
+  check("Flow: final step shows the sealed record", (await preview(page).getByText("Verified. Owned by Jean Mukamana").count()) > 0);
+  await preview(page).screenshot({ path: `${OUT}/flow-sealed.png` });
+  await axe(page, "Flow sealed");
+  await ctx.close();
+}
+
+// Document viewer tamper check
+{
+  const { ctx, page } = await open("/components/document-viewer", { theme: "light" });
+  await preview(page).getByRole("button", { name: "Check for tampering" }).click();
+  await page.waitForTimeout(1800);
+  check("Document viewer: tamper check stamps a match", (await preview(page).getByText("Matches the registered hash").count()) > 0);
+  await preview(page).screenshot({ path: `${OUT}/tamper-match.png` });
+  await ctx.close();
+}
+
+// Verify by QR on a phone
+{
+  const { ctx, page } = await open("/components/verify-by-qr", { viewport: { width: 390, height: 844 }, touch: true });
+  await preview(page).getByRole("button", { name: "Valid certificate" }).click();
+  await page.waitForTimeout(1200);
+  check("QR: result sheet rises with the seal", (await preview(page).getByText("Verified title").count()) > 0);
+  await preview(page).screenshot({ path: `${OUT}/qr-result-mobile.png` });
+  await ctx.close();
+}
+
+// App shell: collapse, and the tab bar on phones
+{
+  const { ctx, page } = await open("/components/app-shell", { theme: "light" });
+  // The demo starts collapsed in narrow cards: expand, then collapse again.
+  await page.waitForTimeout(300);
+  const expand = preview(page).getByRole("button", { name: "Expand sidebar" });
+  if (await expand.count()) await expand.click();
+  await page.waitForTimeout(600);
+  const collapse = preview(page).getByRole("button", { name: "Collapse sidebar" });
+  check("App shell: sidebar expands", (await collapse.getAttribute("aria-expanded")) === "true");
+  await collapse.click();
+  await page.waitForTimeout(600);
+  check("App shell: sidebar collapses", (await expand.getAttribute("aria-expanded")) === "false");
+  await preview(page).getByRole("button", { name: /Switch product/ }).click();
+  await page.getByRole("menuitem", { name: "Cipher Capital" }).click();
+  await page.waitForTimeout(300);
+  check("App shell: product switcher sets data-product", (await preview(page).locator("[data-product=capital]").count()) > 0);
+  await page.screenshot({ path: `${OUT}/shell-collapsed.png`, clip: await clipAround(page, preview(page), 900, 600) });
+  await ctx.close();
+  const m = await open("/components/app-shell", { viewport: { width: 390, height: 844 }, touch: true });
+  const tabs = m.page.locator("#preview nav.fixed");
+  check("App shell: bottom tab bar on phones", await tabs.isVisible());
+  await m.ctx.close();
+}
+
+// Activity feed live entry
+{
+  const { ctx, page } = await open("/components/activity-feed");
+  const before = await preview(page).locator("li").count();
+  await preview(page).getByRole("button", { name: "Add live entry" }).click();
+  await page.waitForTimeout(500);
+  check("Activity feed: live entry added at top", (await preview(page).locator("li").count()) === before + 1);
+  await ctx.close();
+}
+
+// ---- Phase 4: patterns and screens ----
+
+// Form pattern: error summary takes focus and links to fields
+{
+  const { ctx, page } = await open("/patterns");
+  await page.getByRole("button", { name: "Add owner" }).click();
+  await page.waitForTimeout(400);
+  const focused = await page.evaluate(() => document.activeElement?.textContent ?? "");
+  check("Patterns: error summary takes focus", focused.includes("2 things to fix"), focused.slice(0, 60));
+  check("Patterns: field errors shown", (await page.locator("form").getByText("A national ID has 16 digits").count()) === 1);
+  await ctx.close();
+}
+
+// Land record screen: Ctrl+K palette, tabs, toast
+{
+  const { ctx, page } = await open("/screens/land-record", { viewport: { width: 1440, height: 900 } });
+  await page.keyboard.press("Control+k");
+  await page.getByRole("dialog").waitFor();
+  await page.keyboard.type("download");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(600);
+  check("Land screen: palette runs “Download proof” and toasts", (await page.locator("[data-sonner-toast]").count()) === 1);
+  await page.getByRole("tab", { name: "Documents" }).click();
+  check("Land screen: documents tab", (await page.getByRole("button", { name: "Check for tampering" }).count()) === 1);
+  await page.getByRole("tab", { name: "Parcel" }).click();
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `${OUT}/screen-land-record.png` });
+  await axe(page, "Land screen");
+  await ctx.close();
+}
+
+// Permit flow ends pending, without the lock-in
+{
+  const { ctx, page } = await open("/screens/permit", { viewport: { width: 1280, height: 1000 } });
+  const cont = page.getByRole("button", { name: "Continue" });
+  await page.getByLabel("Parcel UPI").fill("1/02/05");
+  await cont.click();
+  check("Permit: invalid UPI blocks with a fix", (await page.getByText("Enter the UPI as it appears").count()) === 1);
+  await page.getByLabel("Parcel UPI").fill("1/02/05/03/3417");
+  await cont.click();
+  await page.waitForTimeout(300);
+  await cont.click();
+  await page.waitForTimeout(300);
+  await page.getByRole("button", { name: "Attach site plan" }).click();
+  await cont.click();
+  await page.waitForTimeout(300);
+  await page.getByRole("button", { name: "Submit application" }).click();
+  check("Permit: submit needs confirmation", (await page.getByText("Confirm the details before you submit.").count()) === 1);
+  await page.getByRole("checkbox").click();
+  await page.getByRole("button", { name: "Submit application" }).click();
+  await page.waitForTimeout(1400);
+  check("Permit: ends pending", (await page.getByText("Pending. Under review by Gasabo district.").count()) === 1);
+  check("Permit: no lock-in for pending", (await page.locator('[data-animate="lock"]').count()) === 0);
+  await page.screenshot({ path: `${OUT}/screen-permit-submitted.png` });
+  await ctx.close();
+}
+
+// Capital dashboard and Verify on a phone
+{
+  const { ctx, page } = await open("/screens/capital", { viewport: { width: 1440, height: 1000 } });
+  check("Capital: loans table sorted by amount", (await page.locator('[role=columnheader][aria-sort="descending"]').count()) === 1);
+  await page.screenshot({ path: `${OUT}/screen-capital.png` });
+  await axe(page, "Capital screen");
+  await ctx.close();
+  const v = await open("/screens/verify", { viewport: { width: 390, height: 844 }, touch: true });
+  await v.page.waitForTimeout(3200);
+  check("Verify screen: result rises after a scan", (await v.page.getByText("Verified title").count()) > 0);
+  await v.page.screenshot({ path: `${OUT}/screen-verify-mobile.png` });
+  await v.page.getByRole("button", { name: "Type the record ID instead" }).click();
+  await v.page.waitForTimeout(500);
+  check("Verify screen: typing fallback opens", await v.page.getByRole("dialog").isVisible());
+  await axe(v.page, "Verify drawer");
+  await v.ctx.close();
+}
+
+// ---- Phase 5: brand ----
+{
+  const { ctx, page } = await open("/landing", { viewport: { width: 1440, height: 900 } });
+  await page.waitForTimeout(1800);
+  await page.screenshot({ path: `${OUT}/landing-hero.png` });
+  const price = page.locator("#pricing");
+  await price.scrollIntoViewIfNeeded();
+  const before = await price.locator(".cx-roll .sr-only").nth(1).textContent();
+  await price.getByRole("radio", { name: "Monthly" }).click();
+  await page.waitForTimeout(500);
+  const after = await price.locator(".cx-roll .sr-only").nth(1).textContent();
+  check("Landing: pricing toggle changes prices", before !== after, `${before} → ${after}`);
+  await page.locator("#faq").getByRole("button").first().click();
+  await page.waitForTimeout(400);
+  check("Landing: FAQ expands", (await page.getByText("Scan the QR code or type the record ID").count()) > 0);
+  await page.screenshot({ path: `${OUT}/landing-pricing.png`, clip: await clipAround(page, price.locator("ul").first(), 1280, 700) });
+  await ctx.close();
+}
+
 async function clipAround(page, locator, w, h) {
   const b = await locator.boundingBox();
   const vp = page.viewportSize();

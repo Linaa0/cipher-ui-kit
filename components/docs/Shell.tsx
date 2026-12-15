@@ -16,6 +16,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // Full screens (/screens/…) are product apps with their own shell.
+  if (pathname.startsWith("/screens/") || pathname === "/landing") return <>{children}</>;
+
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[264px_1fr]">
       <a
@@ -54,7 +57,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="inline-flex items-center rounded-sm" aria-label="Cipher Design System, overview">
             <Lockup height={14} />
           </Link>
-          <span className="ml-auto font-mono text-mono-s text-fg-tertiary">v0.4</span>
+          <span className="ml-auto font-mono text-mono-s text-fg-tertiary">v0.7</span>
         </div>
         <nav aria-label="Documentation" className="flex-1 overflow-y-auto px-3 py-4">
           {NAV.map((group) => (

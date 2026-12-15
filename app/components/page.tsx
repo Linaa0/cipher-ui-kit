@@ -13,6 +13,10 @@ const INTRO: Record<(typeof GROUPS)[number], string> = {
   Navigation: "Move between views and pages.",
   Overlays: "Float above the page. All grow from their trigger and close faster than they open.",
   Display: "Show state and structure.",
+  Signature: "Cipher's own: the seal in context, hashes people can compare, and the record card.",
+  Flows: "The moment of verification: stepping through, scanning, checking a document, seeing the land.",
+  Data: "Finding and following records at scale.",
+  Shell: "The frame every Cipher product shares.",
 };
 
 export default function ComponentsIndex() {

@@ -1,8 +1,8 @@
 // Data for every component docs page. The page template reads this; demos live in components/docs/demos.
 
 export type Status = "alpha" | "beta" | "stable";
-export type Group = "Actions" | "Inputs" | "Navigation" | "Overlays" | "Display";
-export type DemoGroup = "actions" | "inputs" | "navigation" | "overlays" | "display";
+export type Group = "Actions" | "Inputs" | "Navigation" | "Overlays" | "Display" | "Signature" | "Flows" | "Data" | "Shell";
+export type DemoGroup = "actions" | "inputs" | "navigation" | "overlays" | "display" | "identity" | "flows" | "data" | "shell";
 
 export interface PropRow {
   name: string;
@@ -40,7 +40,9 @@ export const statusNote = (s: Status) => STATUS_NOTE[s];
 const classNameRow: PropRow = { name: "className", type: "string", description: "Merged last, so your classes win over the defaults." };
 const fieldNote = "Inside a Field it reads id, aria-describedby, required and invalid from the Field.";
 
-export const REGISTRY: Entry[] = [
+import { CIPHER_ENTRIES } from "./registry-cipher";
+
+const PRIMITIVES: Entry[] = [
   /* -------------------------------------------------- Actions */
   {
     slug: "button",
@@ -713,10 +715,13 @@ import { Combobox } from "@/components/ui/Select";`,
   },
 ];
 
+export const REGISTRY: Entry[] = [...PRIMITIVES, ...CIPHER_ENTRIES];
+
 import { COMPONENT_LIST } from "./component-list";
 if (process.env.NODE_ENV !== "production" && COMPONENT_LIST.map(([s]) => s).join() !== REGISTRY.map((e) => e.slug).join()) {
   throw new Error("components/docs/component-list.ts is out of step with registry.ts");
 }
 
-export const GROUPS: Group[] = ["Actions", "Inputs", "Navigation", "Overlays", "Display"];
+export const GROUPS: Group[] = ["Actions", "Inputs", "Navigation", "Overlays", "Display", "Signature", "Flows", "Data", "Shell"];
+export const CIPHER_GROUPS: Group[] = ["Signature", "Flows", "Data", "Shell"];
 export const bySlug = (s: string) => REGISTRY.find((e) => e.slug === s);

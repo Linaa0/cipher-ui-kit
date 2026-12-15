@@ -6,3 +6,5 @@ next-env.d.ts
 .vercel
 
 .vercel
+# Review screenshots stay on this computer (npm run shots makes them again)
+/screenshots

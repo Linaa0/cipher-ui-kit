@@ -1,7 +1,9 @@
 # Cipher UI Kit
 
 Brand, design tokens and the component library for every Cipher product.
-Status: **v0.3, Phase 1 of the premium upgrade (foundations)**. Primitives, Cipher components, patterns, screens and brand follow in Phases 2 to 5. See `CHANGELOG.md`.
+Status: **v0.7**: foundations, primitives, Cipher components, patterns, screens and brand. See `CHANGELOG.md`.
+
+Live site: https://cipher-ui-kit.vercel.app. To use the kit in a product, read [docs/using-the-kit.md](docs/using-the-kit.md).
 
 ## Run the showcase
 
@@ -24,9 +26,9 @@ Production build: `npm run build && npm start`.
                docs/ (showcase only; nothing outside docs/ may import from it)
 /app           the showcase site (Next.js App Router)
 /brand         logo and seal SVGs (generated), BRAND.md arrives in Step 5
-/docs          research.md (reference techniques)
-/scripts       wordmark.py (outlines), export-brand.tsx (SVG export), screenshots.mjs (Playwright + axe)
-/screenshots   review screenshots per step
+/docs          using-the-kit.md (how products use the kit), research.md (reference techniques)
+/scripts       wordmark.py (outlines), export-brand.tsx (SVG export), screenshots.mjs (Playwright + axe), sync.mjs (copies the kit into an app)
+/screenshots   review screenshots, made by `npm run shots`, not in Git
 /directions    Step 1 mood pages and the accent candidates
 ```
 

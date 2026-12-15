@@ -2,6 +2,15 @@
 
 All notable changes to the Cipher UI Kit. The kit follows [semantic versioning](https://semver.org): breaking token or component API changes bump the major version once the kit reaches 1.0.
 
+## Unreleased
+
+### Added
+- `scripts/sync.mjs`: copies the kit into a product's app, and updates that copy later.
+- `docs/using-the-kit.md`: how products start from the kit, update it and add to it.
+
+### Changed
+- Review screenshots are no longer kept in Git.
+
 ## 0.7.1 · 15 Dec 2026 · First deploy
 
 ### Fixed

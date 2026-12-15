@@ -2,6 +2,14 @@
 
 All notable changes to the Cipher UI Kit. The kit follows [semantic versioning](https://semver.org): breaking token or component API changes bump the major version once the kit reaches 1.0.
 
+## 0.7.1 · 15 Dec 2026 · First deploy
+
+### Fixed
+- `ActivityFeed` printed times in the server's zone and then the browser's, which caused a hydration error once deployed. It now takes `timeZone` (default `Africa/Kigali`) and prints the same text in both.
+
+### Added
+- `.vercelignore`, so review screenshots are not uploaded with the site.
+
 ## 0.7.0 · 15 Dec 2026 · Brand blocks and landing page (Phase 5)
 
 ### Added

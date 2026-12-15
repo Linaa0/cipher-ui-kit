@@ -238,6 +238,7 @@ useCommandShortcut(setOpen);
       { name: "entries", type: "ActivityEntry[]", description: "{ id, at (ISO), text, actor?, state? }." },
       { name: "variant", type: `"feed" | "audit"`, default: `"feed"`, description: "Audit adds actor and UTC timestamp in mono." },
       { name: "locale", type: "string", default: `"en"`, description: "For Intl date and relative time." },
+      { name: "timeZone", type: "string", default: `"Africa/Kigali"`, description: "IANA zone for days and clock times, the same for every reader." },
       { name: "label", type: "string", description: "Accessible name." },
     ],
     keyboard: [["Tab", "To each time, which shows the absolute time"]],

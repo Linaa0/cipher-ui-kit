@@ -1,0 +1,7 @@
+# Not needed to build or serve the site
+screenshots
+directions
+node_modules
+.next
+.git
+*.tsbuildinfo

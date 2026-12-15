@@ -25,6 +25,11 @@ export interface ActivityFeedProps {
   entries: ActivityEntry[];
   /** BCP 47 locale for dates and relative times. */
   locale?: string;
+  /**
+   * IANA zone for days and clock times. Fixed rather than the visitor's own, so the server and the
+   * browser print the same text and everyone reading a record sees the same time.
+   */
+  timeZone?: string;
   /** "feed" is conversational; "audit" adds the actor and full timestamp in mono on every row. */
   variant?: "feed" | "audit";
   /** Accessible name. */
@@ -33,13 +38,18 @@ export interface ActivityFeedProps {
 }
 
 const DAY = 86_400_000;
-const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+/** The calendar day in a zone, as UTC midnight, so days compare and subtract cleanly. */
+const dayKey = (d: Date, timeZone: string) => {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d);
+  const n = (type: string) => Number(parts.find((p) => p.type === type)!.value);
+  return Date.UTC(n("year"), n("month") - 1, n("day"));
+};
 
 /**
  * Activity feed and audit log. Grouped by day, relative times with the absolute time on hover and
  * focus, new entries slide in at the top. Times refresh every minute without re-rendering the list.
  */
-export function ActivityFeed({ entries, locale = "en", variant = "feed", label, className }: ActivityFeedProps) {
+export function ActivityFeed({ entries, locale = "en", timeZone = "Africa/Kigali", variant = "feed", label, className }: ActivityFeedProps) {
   const s = useStrings();
   const { t, offset } = useCipherMotion();
   const [now, setNow] = useState<number | null>(null);
@@ -50,25 +60,25 @@ export function ActivityFeed({ entries, locale = "en", variant = "feed", label, 
   }, []);
 
   const rtf = useMemo(() => new Intl.RelativeTimeFormat(locale, { numeric: "auto" }), [locale]);
-  const abs = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }), [locale]);
-  const dayFmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" }), [locale]);
-  const timeFmt = useMemo(() => new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" }), [locale]);
+  const abs = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone }), [locale, timeZone]);
+  const dayFmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }), [locale]);
+  const timeFmt = useMemo(() => new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", timeZone }), [locale, timeZone]);
 
   const groups = useMemo(() => {
     const sorted = [...entries].sort((a, b) => +new Date(b.at) - +new Date(a.at));
     const out: { key: number; items: ActivityEntry[] }[] = [];
     for (const e of sorted) {
-      const k = startOfDay(new Date(e.at));
+      const k = dayKey(new Date(e.at), timeZone);
       const g = out.at(-1);
       if (g && g.key === k) g.items.push(e);
       else out.push({ key: k, items: [e] });
     }
     return out;
-  }, [entries]);
+  }, [entries, timeZone]);
 
   const dayLabel = (k: number) => {
     if (now === null) return dayFmt.format(k);
-    const today = startOfDay(new Date(now));
+    const today = dayKey(new Date(now), timeZone);
     if (k === today) return s.today;
     if (k === today - DAY) return s.yesterday;
     return dayFmt.format(k);

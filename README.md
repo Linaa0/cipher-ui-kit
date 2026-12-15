@@ -25,7 +25,7 @@ Production build: `npm run build && npm start`.
                motion/ (presets, MotionProvider, Spotlight, NumberRoll, Reveal), surface/ (materials CSS),
                docs/ (showcase only; nothing outside docs/ may import from it)
 /app           the showcase site (Next.js App Router)
-/brand         logo and seal SVGs (generated), BRAND.md arrives in Step 5
+/brand         logo and seal SVGs (generated)
 /docs          using-the-kit.md (how products use the kit), research.md (reference techniques)
 /scripts       wordmark.py (outlines), export-brand.tsx (SVG export), screenshots.mjs (Playwright + axe), sync.mjs (copies the kit into an app)
 /screenshots   review screenshots, made by `npm run shots`, not in Git
